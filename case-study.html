@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Casa Miramar — Atelier Alden | Interior Architecture Monograph</title>
-  <meta name="description" content="Interior architecture monograph by Marienna Alden of Atelier Alden—documenting spatial planning, quarry stone selection, custom millwork, and daylight calibration.">
-  <meta property="og:title" content="Atelier Alden — Interior Architecture Monograph">
-  <meta property="og:description" content="In-depth interior architecture monograph documenting spatial flow, material palettes, bespoke joinery, and finished rooms.">
+  <title>Casa Miramar — Monografiya | Atelier Alden</title>
+  <meta name="description" content="Atelier Alden tomonidan tayyorlangan interyer me’morchiligi monografiyasi: fazo rejalashtirish, tabiiy tosh tanlash, maxsus mebelsozlik va yorug‘lik muvozanati.">
+  <meta property="og:title" content="Atelier Alden — Interyer me’morchiligi monografiyasi">
+  <meta property="og:description" content="Fazo oqimi, materiallar palitrasi, maxsus duradgorlik va tayyor makonlar haqidagi batafsil me’moriy monografiya.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Cormorant:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Jost:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Cormorant:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Jost:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Roboto+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --ink-black-0: #000000;
@@ -1721,18 +1721,18 @@
             <p class="case-footer-brand">ATELIER ALDEN</p>
           </div>
           <div>
-            <h2 class="case-footer-col-title">Next Commission</h2>
-            <a href="./case-study.html?project=kissa-mori" class="case-footer-link" id="footer-next-link">Kissa Mori — Japanese Timber Architecture →</a>
-            <a href="./case-study.html?project=ojai-farmhouse" class="case-footer-link">Ojai Farmhouse — Modern Farmhouse →</a>
+            <h2 class="case-footer-col-title" id="footer-next-title">Keyingi loyiha</h2>
+            <a href="./case-study.html?project=kissa-mori" class="case-footer-link" id="footer-next-link">Kissa Mori — Yapon yog‘och me’morchiligi →</a>
+            <a href="./case-study.html?project=ojai-farmhouse" class="case-footer-link" id="footer-alt-link">Ojai Farmhouse — Zamonaviy ferma uyi →</a>
           </div>
           <div>
-            <h2 class="case-footer-col-title">Portfolio</h2>
-            <a href="./work.html" class="case-footer-link">Selected Commissions</a>
-            <a href="./about.html" class="case-footer-link">About &amp; Studio Archive</a>
+            <h2 class="case-footer-col-title" id="footer-portfolio-title">Portfolio</h2>
+            <a href="./work.html" class="case-footer-link" id="footer-selected-link">Tanlangan loyihalar</a>
+            <a href="./about.html" class="case-footer-link" id="footer-about-link">Biz haqimizda va arxiv</a>
           </div>
           <div>
-            <p class="case-footer-col-title">Studio</p>
-            <p class="case-footer-note">Santa Barbara &amp; Los Angeles</p>
+            <p class="case-footer-col-title" id="footer-studio-title">Studiya</p>
+            <p class="case-footer-note" id="footer-studio-note">Santa-Barbara va Los-Anjeles</p>
           </div>
         </div>
       </footer>
@@ -1757,6 +1757,8 @@
     </div>
   </div>
 
+  <script src="./i18n.js"></script>
+  <script src="./i18n-data-cases.js"></script>
   <script>
     (() => {
       // Complete dynamic architectural monograph dataset with unique galleries, phases & studies per architectural style
@@ -2428,13 +2430,19 @@
         }
       };
 
-      // Backward-compatible aliases so older links resolve cleanly
-      PROJECTS["atelier-ojai"] = PROJECTS["ojai-farmhouse"];
-      PROJECTS["abbot-courtyard"] = PROJECTS["hancock-manor"];
+      const i18n = window.AtelierI18n;
+      const casesData = window.AtelierCasesData;
+      const SLUG_ALIASES = {
+        "atelier-ojai": "ojai-farmhouse",
+        "abbot-courtyard": "hancock-manor"
+      };
 
       const params = new URLSearchParams(window.location.search);
-      const slug = (params.get("project") || "casa-miramar").toLowerCase();
-      const project = PROJECTS[slug] || PROJECTS["casa-miramar"];
+      const rawSlug = (params.get("project") || "casa-miramar").toLowerCase();
+      const canonicalSlug = SLUG_ALIASES[rawSlug] && PROJECTS[SLUG_ALIASES[rawSlug]]
+        ? SLUG_ALIASES[rawSlug]
+        : (PROJECTS[rawSlug] ? rawSlug : "casa-miramar");
+      const baseProject = PROJECTS[canonicalSlug];
 
       const t1 = document.getElementById("title-line-1");
       const t2 = document.getElementById("title-line-2");
@@ -2442,6 +2450,7 @@
       const b1El = document.getElementById("case-body-1");
       const b2El = document.getElementById("case-body-2");
       const nextLink = document.getElementById("footer-next-link");
+      const altLink = document.getElementById("footer-alt-link");
       const highlightsEl = document.getElementById("meta-highlights");
       const disciplinesEl = document.getElementById("meta-disciplines");
       const engagementEl = document.getElementById("meta-engagement");
@@ -2452,65 +2461,6 @@
       const afterCopyEl = document.getElementById("contrast-after-copy");
       const quoteEl = document.getElementById("case-quote");
       const quoteAttrEl = document.getElementById("case-quote-attr");
-
-      if (t1) t1.textContent = project.title1;
-      if (t2) t2.textContent = project.title2;
-      if (highlightsEl && project.highlights) {
-        highlightsEl.innerHTML = project.highlights.map(item => `<li>${item}</li>`).join("");
-      }
-      if (disciplinesEl && project.disciplines) {
-        disciplinesEl.innerHTML = project.disciplines.map(item => `<li>${item}</li>`).join("");
-      }
-      if (engagementEl && project.engagement) {
-        engagementEl.innerHTML = project.engagement.map(item => `<li>${item}</li>`).join("");
-      }
-      if (leadEl) leadEl.innerHTML = project.lead;
-      if (b1El) b1El.textContent = project.body1;
-      if (b2El) b2El.textContent = project.body2;
-      if (thesisEl && project.thesis) thesisEl.innerHTML = project.thesis;
-      if (beforeHeadEl && project.beforeHeading) beforeHeadEl.textContent = project.beforeHeading;
-      if (beforeCopyEl && project.beforeCopy) beforeCopyEl.textContent = project.beforeCopy;
-      if (afterHeadEl && project.afterHeading) afterHeadEl.textContent = project.afterHeading;
-      if (afterCopyEl && project.afterCopy) afterCopyEl.textContent = project.afterCopy;
-      if (project.metrics) {
-        project.metrics.forEach(([val, label], idx) => {
-          const vEl = document.getElementById(`metric-val-${idx}`);
-          const lEl = document.getElementById(`metric-label-${idx}`);
-          if (vEl) vEl.textContent = val;
-          if (lEl) lEl.textContent = label;
-        });
-      }
-      if (quoteEl && project.quote) quoteEl.textContent = project.quote;
-      if (quoteAttrEl && project.quoteAttr) quoteAttrEl.textContent = project.quoteAttr;
-      if (project.specs) {
-        project.specs.forEach((val, idx) => {
-          const sEl = document.getElementById(`spec-val-${idx}`);
-          if (sEl) sEl.textContent = val;
-        });
-      }
-      if (nextLink) {
-        nextLink.href = `./case-study.html?project=${project.nextSlug}`;
-        nextLink.textContent = project.nextLabel;
-      }
-      document.title = `${project.title1} ${project.title2} — Monograph | Atelier Alden`;
-
-      // Update all 7 Gallery Photos dynamically per project
-      if (project.gallery) {
-        project.gallery.forEach((g, idx) => {
-          const imgEl = document.getElementById(`gallery-img-${idx}`);
-          const titleEl = document.getElementById(`gallery-cap-title-${idx}`);
-          const subEl = document.getElementById(`gallery-cap-sub-${idx}`);
-          if (imgEl) {
-            imgEl.src = g.src;
-            imgEl.alt = g.alt || g.title;
-          }
-          if (titleEl) titleEl.textContent = g.title;
-          if (subEl) subEl.textContent = g.sub;
-        });
-      }
-
-      // Interactive Section 1: 4-Phase Architectural Process Explorer (project-specific)
-      const PHASES = project.phases || PROJECTS["casa-miramar"].phases;
       const phaseBtns = Array.from(document.querySelectorAll(".process-tab-btn"));
       const stageEl = document.getElementById("process-detail-stage");
       const stageHeading = document.getElementById("process-stage-heading");
@@ -2518,10 +2468,59 @@
       const stageSpecs = document.getElementById("process-spec-table");
       const stageImg = document.getElementById("process-stage-img");
       const stageCaption = document.getElementById("process-stage-caption");
+      const artifactsGridEl = document.getElementById("artifacts-grid");
+      const filterBtns = Array.from(document.querySelectorAll(".artifact-filter-btn"));
+      const galleryTriggers = Array.from(document.querySelectorAll("[data-gallery-idx]"));
+
+      const lightbox = document.getElementById("case-lightbox");
+      const lightboxImg = document.getElementById("case-lightbox-img");
+      const lightboxCaption = document.getElementById("case-lightbox-caption");
+      const lightboxDetail = document.getElementById("case-lightbox-detail");
+      const lightboxPrev = document.getElementById("case-lightbox-prev");
+      const lightboxNext = document.getElementById("case-lightbox-next");
+      const lightboxClose = document.getElementById("case-lightbox-close");
+
       let activePhase = 0;
+      let activeFilter = "all";
+      let currentPhases = baseProject.phases || PROJECTS["casa-miramar"].phases;
+      let currentLightboxItems = [];
+      let currentLightboxIdx = 0;
+      let lastTriggerEl = null;
+
+      function getCurrentUI(lang) {
+        return (casesData && casesData.UI && (casesData.UI[lang] || casesData.UI.uz)) || null;
+      }
+
+      function getLocalizedProject(lang) {
+        const localized = casesData && casesData.PROJECTS && casesData.PROJECTS[canonicalSlug]
+          ? casesData.PROJECTS[canonicalSlug][lang]
+          : null;
+        if (!localized) return baseProject;
+
+        const mergedGallery = baseProject.gallery.map((g, idx) => ({
+          ...g,
+          ...(localized.gallery && localized.gallery[idx] ? localized.gallery[idx] : {})
+        }));
+        const mergedPhases = baseProject.phases.map((p, idx) => ({
+          ...p,
+          ...(localized.phases && localized.phases[idx] ? localized.phases[idx] : {})
+        }));
+        const mergedArtifacts = baseProject.artifacts.map((a, idx) => ({
+          ...a,
+          ...(localized.artifacts && localized.artifacts[idx] ? localized.artifacts[idx] : {})
+        }));
+
+        return {
+          ...baseProject,
+          ...localized,
+          gallery: mergedGallery,
+          phases: mergedPhases,
+          artifacts: mergedArtifacts
+        };
+      }
 
       function applyPhaseImmediate(idx) {
-        const p = PHASES[idx];
+        const p = currentPhases[idx];
         if (!p) return;
         if (stageHeading) stageHeading.textContent = p.heading;
         if (stageSummary) stageSummary.textContent = p.summary;
@@ -2540,10 +2539,223 @@
         if (stageCaption) stageCaption.textContent = p.caption;
       }
 
-      applyPhaseImmediate(0);
+      function applyArtifactFilter() {
+        filterBtns.forEach((b) => {
+          b.classList.toggle("is-active", (b.getAttribute("data-filter") || "all") === activeFilter);
+        });
+        const cards = artifactsGridEl ? Array.from(artifactsGridEl.querySelectorAll(".artifact-card")) : [];
+        cards.forEach((card) => {
+          const cat = card.getAttribute("data-category");
+          card.hidden = activeFilter !== "all" && cat !== activeFilter;
+        });
+      }
+
+      function syncLightboxItems(project) {
+        const items = [];
+        project.gallery.forEach((g) => {
+          items.push({
+            src: g.src,
+            alt: g.alt || g.title,
+            caption: g.title,
+            detail: g.sub
+          });
+        });
+        project.artifacts.forEach((art) => {
+          items.push({
+            src: art.src,
+            alt: art.alt || art.title,
+            caption: art.title,
+            detail: art.note
+          });
+        });
+        currentLightboxItems = items;
+        if (lightbox && !lightbox.hidden && currentLightboxItems[currentLightboxIdx]) {
+          renderLightbox(currentLightboxIdx);
+        }
+      }
+
+      function renderCaseStudy() {
+        const lang = i18n ? i18n.getLang() : "uz";
+        const ui = getCurrentUI(lang);
+        const project = getLocalizedProject(lang);
+        currentPhases = project.phases || baseProject.phases;
+
+        if (ui) {
+          const metaRail = document.querySelector(".case-meta-rail");
+          if (metaRail) metaRail.setAttribute("aria-label", ui.metaAria);
+          const groupLabels = document.querySelectorAll(".case-meta-group-label");
+          if (groupLabels[0]) groupLabels[0].textContent = ui.highlights;
+          if (groupLabels[1]) groupLabels[1].textContent = ui.scope;
+          if (groupLabels[2]) groupLabels[2].textContent = ui.commission;
+
+          const gallerySec = document.getElementById("case-gallery");
+          if (gallerySec) gallerySec.setAttribute("aria-label", ui.galleryAria);
+          galleryTriggers.forEach((btn, idx) => {
+            btn.setAttribute("aria-label", i18n.format(ui.inspectImage, { n: idx + 1 }));
+          });
+
+          const editorialBand = document.querySelector(".case-editorial-band");
+          if (editorialBand) editorialBand.setAttribute("aria-label", ui.editorialAria);
+          const metricsStrip = document.getElementById("metrics-strip");
+          if (metricsStrip) metricsStrip.setAttribute("aria-label", ui.metricsAria);
+
+          const processBand = document.getElementById("case-process");
+          if (processBand) processBand.setAttribute("aria-label", ui.processAria);
+          const processTabs = document.querySelector(".process-tabs-grid");
+          if (processTabs) processTabs.setAttribute("aria-label", ui.processTabsAria);
+          phaseBtns.forEach((btn, idx) => {
+            const tabCopy = ui.phaseTabs[idx];
+            if (!tabCopy) return;
+            const numEl = btn.querySelector(".process-tab-num");
+            const titleEl = btn.querySelector(".process-tab-title");
+            const durEl = btn.querySelector(".process-tab-duration");
+            if (numEl) numEl.textContent = tabCopy[0];
+            if (titleEl) titleEl.textContent = tabCopy[1];
+            if (durEl) durEl.textContent = tabCopy[2];
+          });
+
+          const artHeading = document.getElementById("artifacts-heading");
+          if (artHeading) artHeading.textContent = ui.artifactsTitle;
+          const filterBar = document.querySelector(".artifacts-filter-bar");
+          if (filterBar) filterBar.setAttribute("aria-label", ui.artifactsFilterAria);
+          filterBtns.forEach((btn) => {
+            const key = btn.getAttribute("data-filter") || "all";
+            if (ui.filters[key]) btn.textContent = ui.filters[key];
+          });
+
+          const colophonBand = document.querySelector(".colophon-band");
+          if (colophonBand) colophonBand.setAttribute("aria-label", ui.colophonAria);
+          const specKeys = document.querySelectorAll(".colophon-key");
+          specKeys.forEach((el, idx) => {
+            if (ui.specKeys[idx]) el.textContent = ui.specKeys[idx];
+          });
+
+          const footerNextTitle = document.getElementById("footer-next-title");
+          const footerPortfolioTitle = document.getElementById("footer-portfolio-title");
+          const footerSelectedLink = document.getElementById("footer-selected-link");
+          const footerAboutLink = document.getElementById("footer-about-link");
+          const footerStudioTitle = document.getElementById("footer-studio-title");
+          const footerStudioNote = document.getElementById("footer-studio-note");
+          if (footerNextTitle) footerNextTitle.textContent = ui.footerNextTitle;
+          if (footerPortfolioTitle) footerPortfolioTitle.textContent = ui.footerPortfolioTitle;
+          if (footerSelectedLink) footerSelectedLink.textContent = ui.footerSelectedLink;
+          if (footerAboutLink) footerAboutLink.textContent = ui.footerAboutLink;
+          if (footerStudioTitle) footerStudioTitle.textContent = ui.footerStudioTitle;
+          if (footerStudioNote) footerStudioNote.textContent = ui.footerStudioNote;
+
+          const caseFooter = document.querySelector(".case-footer");
+          if (caseFooter) caseFooter.setAttribute("aria-label", ui.footerPortfolioTitle);
+
+          if (lightboxPrev) lightboxPrev.setAttribute("aria-label", ui.prevImg);
+          if (lightboxNext) lightboxNext.setAttribute("aria-label", ui.nextImg);
+          if (lightboxClose) lightboxClose.setAttribute("aria-label", ui.closeLightbox);
+
+          const altSlug = project.nextSlug === "ojai-farmhouse" ? "casa-miramar" : "ojai-farmhouse";
+          const altTextUz = altSlug === "ojai-farmhouse"
+            ? "Ojai Farmhouse — Zamonaviy ferma uyi →"
+            : "Casa Miramar — O‘rta yer dengizi villasi →";
+          const altTextRu = altSlug === "ojai-farmhouse"
+            ? "Ojai Farmhouse — Современный фермерский дом →"
+            : "Casa Miramar — Средиземноморская вилла →";
+          if (altLink) {
+            altLink.href = `./case-study.html?project=${altSlug}`;
+            altLink.textContent = lang === "ru" ? altTextRu : altTextUz;
+          }
+        }
+
+        if (t1) t1.textContent = project.title1;
+        if (t2) t2.textContent = project.title2;
+        if (highlightsEl && project.highlights) {
+          highlightsEl.innerHTML = project.highlights.map(item => `<li>${item}</li>`).join("");
+        }
+        if (disciplinesEl && project.disciplines) {
+          disciplinesEl.innerHTML = project.disciplines.map(item => `<li>${item}</li>`).join("");
+        }
+        if (engagementEl && project.engagement) {
+          engagementEl.innerHTML = project.engagement.map(item => `<li>${item}</li>`).join("");
+        }
+        if (leadEl) leadEl.innerHTML = project.lead;
+        if (b1El) b1El.textContent = project.body1;
+        if (b2El) b2El.textContent = project.body2;
+        if (thesisEl && project.thesis) thesisEl.innerHTML = project.thesis;
+        if (beforeHeadEl && project.beforeHeading) beforeHeadEl.textContent = project.beforeHeading;
+        if (beforeCopyEl && project.beforeCopy) beforeCopyEl.textContent = project.beforeCopy;
+        if (afterHeadEl && project.afterHeading) afterHeadEl.textContent = project.afterHeading;
+        if (afterCopyEl && project.afterCopy) afterCopyEl.textContent = project.afterCopy;
+        if (project.metrics) {
+          project.metrics.forEach(([val, label], idx) => {
+            const vEl = document.getElementById(`metric-val-${idx}`);
+            const lEl = document.getElementById(`metric-label-${idx}`);
+            if (vEl) vEl.textContent = val;
+            if (lEl) lEl.textContent = label;
+          });
+        }
+        if (quoteEl && project.quote) quoteEl.textContent = project.quote;
+        if (quoteAttrEl && project.quoteAttr) quoteAttrEl.textContent = project.quoteAttr;
+        if (project.specs) {
+          project.specs.forEach((val, idx) => {
+            const sEl = document.getElementById(`spec-val-${idx}`);
+            if (sEl) sEl.textContent = val;
+          });
+        }
+        if (nextLink) {
+          nextLink.href = `./case-study.html?project=${project.nextSlug}`;
+          nextLink.textContent = project.nextLabel;
+        }
+
+        if (i18n) {
+          const sharedMeta = i18n.getShared().meta.caseStudy;
+          i18n.setMeta({
+            title: i18n.format(sharedMeta.title, { title: `${project.title1} ${project.title2}` }),
+            description: sharedMeta.description,
+            ogTitle: i18n.format(sharedMeta.title, { title: `${project.title1} ${project.title2}` }),
+            ogDescription: sharedMeta.description
+          });
+        } else {
+          document.title = `${project.title1} ${project.title2} — Monograph | Atelier Alden`;
+        }
+
+        if (project.gallery) {
+          project.gallery.forEach((g, idx) => {
+            const imgEl = document.getElementById(`gallery-img-${idx}`);
+            const titleEl = document.getElementById(`gallery-cap-title-${idx}`);
+            const subEl = document.getElementById(`gallery-cap-sub-${idx}`);
+            if (imgEl) {
+              imgEl.src = g.src;
+              imgEl.alt = g.alt || g.title;
+            }
+            if (titleEl) titleEl.textContent = g.title;
+            if (subEl) subEl.textContent = g.sub;
+          });
+        }
+
+        phaseBtns.forEach((b, i) => {
+          b.classList.toggle("is-active", i === activePhase);
+          b.setAttribute("aria-selected", i === activePhase ? "true" : "false");
+        });
+        applyPhaseImmediate(activePhase);
+
+        const inspectLabel = ui ? ui.inspectStudy : "Inspect Study";
+        if (artifactsGridEl && project.artifacts) {
+          artifactsGridEl.innerHTML = project.artifacts.map((art, idx) => `
+            <button type="button" class="artifact-card" data-category="${art.category}" data-artifact-idx="${idx}">
+              <div class="artifact-card-media">
+                <img src="${art.src}" alt="${art.alt || art.title}" loading="lazy" referrerpolicy="no-referrer">
+              </div>
+              <div class="artifact-card-body">
+                <h3 class="artifact-card-title">${art.title}</h3>
+                <p class="artifact-card-note">${art.note}</p>
+                <span class="artifact-card-action">${inspectLabel} <span aria-hidden="true">→</span></span>
+              </div>
+            </button>
+          `).join("");
+        }
+        applyArtifactFilter();
+        syncLightboxItems(project);
+      }
 
       function setPhase(idx) {
-        if (idx === activePhase || !PHASES[idx]) return;
+        if (idx === activePhase || !currentPhases[idx]) return;
         activePhase = idx;
         phaseBtns.forEach((b, i) => {
           b.classList.toggle("is-active", i === idx);
@@ -2561,80 +2773,15 @@
         btn.addEventListener("click", () => setPhase(idx));
       });
 
-      // Interactive Section 2: Project-Specific Filterable Studies Grid
-      const artifactsGridEl = document.getElementById("artifacts-grid");
-      if (artifactsGridEl && project.artifacts) {
-        artifactsGridEl.innerHTML = project.artifacts.map((art, idx) => `
-          <button type="button" class="artifact-card" data-category="${art.category}" data-artifact-idx="${idx}">
-            <div class="artifact-card-media">
-              <img src="${art.src}" alt="${art.alt}" loading="lazy" referrerpolicy="no-referrer">
-            </div>
-            <div class="artifact-card-body">
-              <h3 class="artifact-card-title">${art.title}</h3>
-              <p class="artifact-card-note">${art.note}</p>
-              <span class="artifact-card-action">Inspect Study <span aria-hidden="true">→</span></span>
-            </div>
-          </button>
-        `).join("");
-      }
-
-      const filterBtns = Array.from(document.querySelectorAll(".artifact-filter-btn"));
-      const artifactCards = Array.from(document.querySelectorAll(".artifact-card"));
-
       filterBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
-          const filter = btn.getAttribute("data-filter") || "all";
-          filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
-          artifactCards.forEach((card) => {
-            const cat = card.getAttribute("data-category");
-            card.hidden = filter !== "all" && cat !== filter;
-          });
+          activeFilter = btn.getAttribute("data-filter") || "all";
+          applyArtifactFilter();
         });
       });
 
-      // Shared Lightbox built AFTER dynamic gallery & study cards populate
-      const lightbox = document.getElementById("case-lightbox");
-      const lightboxImg = document.getElementById("case-lightbox-img");
-      const lightboxCaption = document.getElementById("case-lightbox-caption");
-      const lightboxDetail = document.getElementById("case-lightbox-detail");
-      const lightboxPrev = document.getElementById("case-lightbox-prev");
-      const lightboxNext = document.getElementById("case-lightbox-next");
-      const lightboxClose = document.getElementById("case-lightbox-close");
-
-      const galleryTriggers = Array.from(document.querySelectorAll("[data-gallery-idx]"));
-      const lightboxItems = [
-        ...galleryTriggers.map((btn) => {
-          const fig = btn.closest("figure");
-          const img = btn.querySelector("img");
-          const title = fig?.querySelector(".gallery-caption-title")?.textContent || "";
-          const sub = fig?.querySelector(".gallery-caption-sub")?.textContent || "";
-          return {
-            trigger: btn,
-            src: img?.getAttribute("src") || "",
-            alt: img?.getAttribute("alt") || "",
-            caption: title,
-            detail: sub
-          };
-        }),
-        ...artifactCards.map((card) => {
-          const img = card.querySelector("img");
-          const title = card.querySelector(".artifact-card-title")?.textContent || "";
-          const note = card.querySelector(".artifact-card-note")?.textContent || "";
-          return {
-            trigger: card,
-            src: img?.getAttribute("src") || "",
-            alt: img?.getAttribute("alt") || "",
-            caption: title,
-            detail: note
-          };
-        })
-      ];
-
-      let currentLightboxIdx = 0;
-      let lastTriggerEl = null;
-
       function renderLightbox(idx) {
-        const item = lightboxItems[idx];
+        const item = currentLightboxItems[idx];
         if (!item || !lightboxImg || !lightboxCaption || !lightboxDetail) return;
         currentLightboxIdx = idx;
         lightboxImg.src = item.src;
@@ -2644,7 +2791,7 @@
       }
 
       function openLightbox(idx, triggerEl) {
-        if (!lightbox) return;
+        if (!lightbox || !currentLightboxItems[idx]) return;
         lastTriggerEl = triggerEl;
         renderLightbox(idx);
         lightbox.hidden = false;
@@ -2657,19 +2804,28 @@
         if (lastTriggerEl) lastTriggerEl.focus();
       }
 
-      lightboxItems.forEach((item, idx) => {
-        item.trigger.addEventListener("click", () => openLightbox(idx, item.trigger));
+      galleryTriggers.forEach((btn, idx) => {
+        btn.addEventListener("click", () => openLightbox(idx, btn));
       });
+
+      if (artifactsGridEl) {
+        artifactsGridEl.addEventListener("click", (e) => {
+          const card = e.target.closest(".artifact-card");
+          if (!card) return;
+          const artIdx = Number(card.getAttribute("data-artifact-idx") || 0);
+          openLightbox(galleryTriggers.length + artIdx, card);
+        });
+      }
 
       if (lightboxPrev) {
         lightboxPrev.addEventListener("click", () => {
-          renderLightbox((currentLightboxIdx - 1 + lightboxItems.length) % lightboxItems.length);
+          renderLightbox((currentLightboxIdx - 1 + currentLightboxItems.length) % currentLightboxItems.length);
         });
       }
 
       if (lightboxNext) {
         lightboxNext.addEventListener("click", () => {
-          renderLightbox((currentLightboxIdx + 1) % lightboxItems.length);
+          renderLightbox((currentLightboxIdx + 1) % currentLightboxItems.length);
         });
       }
 
@@ -2698,7 +2854,7 @@
         }
         navBackdrop.hidden = false;
         navMenuBtn.setAttribute("aria-expanded", "true");
-        navMenuBtn.setAttribute("aria-label", "Close navigation menu");
+        navMenuBtn.setAttribute("aria-label", i18n ? i18n.getShared().nav.closeMenu : "Close navigation menu");
         requestAnimationFrame(() => {
           navBackdrop.classList.add("is-open");
           if (navCloseBtn) navCloseBtn.focus();
@@ -2709,7 +2865,7 @@
         if (!navBackdrop || !navMenuBtn || navBackdrop.hidden) return;
         navBackdrop.classList.remove("is-open");
         navMenuBtn.setAttribute("aria-expanded", "false");
-        navMenuBtn.setAttribute("aria-label", "Open navigation menu");
+        navMenuBtn.setAttribute("aria-label", i18n ? i18n.getShared().nav.openMenu : "Open navigation menu");
         closeTimer = setTimeout(() => {
           navBackdrop.hidden = true;
           closeTimer = null;
@@ -2744,11 +2900,20 @@
             closeNavDialog(true);
           }
         } else if (lightbox && !lightbox.hidden && e.key === "ArrowRight") {
-          renderLightbox((currentLightboxIdx + 1) % lightboxItems.length);
+          renderLightbox((currentLightboxIdx + 1) % currentLightboxItems.length);
         } else if (lightbox && !lightbox.hidden && e.key === "ArrowLeft") {
-          renderLightbox((currentLightboxIdx - 1 + lightboxItems.length) % lightboxItems.length);
+          renderLightbox((currentLightboxIdx - 1 + currentLightboxItems.length) % currentLightboxItems.length);
         }
       });
+
+      if (i18n) {
+        i18n.init("caseStudy");
+        i18n.onLangChange(() => {
+          i18n.applyCommonChrome("caseStudy");
+          renderCaseStudy();
+        });
+      }
+      renderCaseStudy();
     })();
   </script>
 </body>

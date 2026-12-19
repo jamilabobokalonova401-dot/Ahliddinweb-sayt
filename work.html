@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Work &amp; Commissions — Atelier Alden Interior Architecture</title>
-  <meta name="description" content="Selected interior architecture monographs and built commissions by Marienna Alden across Southern California, Kyoto, and Milan.">
+  <title>Loyihalar va buyurtmalar — Atelier Alden interyer me’morchiligi</title>
+  <meta name="description" content="Marienna Alden tomonidan Janubiy Kaliforniya, Kioto va Milanda amalga oshirilgan interyer me’morchiligi monografiyalari va loyihalar.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Cormorant:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Jost:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Cormorant:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Jost:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Roboto+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="./i18n.js"></script>
+  <script src="./i18n-data-pages.js"></script>
   <style>
     :root {
       --ink-black-1: #121212;
@@ -1108,6 +1110,15 @@
       }
     ];
 
+    const i18n = window.AtelierI18n;
+    const workDict = window.AtelierPagesData && window.AtelierPagesData.work;
+    if (i18n) i18n.init("work");
+
+    function getWorkCopy() {
+      const lang = i18n ? i18n.getLang() : "uz";
+      return workDict[lang] || workDict.uz;
+    }
+
     let activeFilter = "All";
     let activeView = "grid";
 
@@ -1116,14 +1127,43 @@
     const stageEl = document.getElementById("work-stage-container");
 
     function getFiltered() {
-      return activeFilter === "All" ? COMMISSIONS : COMMISSIONS.filter(c => c.category === activeFilter);
+      const list = getWorkCopy().commissions;
+      return activeFilter === "All" ? list : list.filter(c => c.category === activeFilter);
+    }
+
+    function applyStaticWork() {
+      const c = getWorkCopy();
+      document.getElementById("work-title").innerHTML = c.title;
+      document.querySelector(".work-intro").textContent = c.intro;
+      pillsEl.setAttribute("aria-label", c.filterAria);
+      const viewSw = document.querySelector(".view-switcher");
+      if (viewSw) viewSw.setAttribute("aria-label", c.viewAria);
+      document.querySelectorAll(".view-btn").forEach(btn => {
+        btn.textContent = c.views[btn.dataset.view] || btn.textContent;
+      });
+      const stageSec = document.querySelector(".work-stage");
+      if (stageSec) stageSec.setAttribute("aria-label", c.stageAria);
+      document.getElementById("archive-heading").textContent = c.archiveHeading;
+      document.querySelector(".archive-note").textContent = c.archiveNote;
+      const archiveList = document.querySelector(".archive-list");
+      if (archiveList) {
+        archiveList.innerHTML = c.archive.map(([a, b, loc]) =>
+          `<li class="archive-item"><strong>${a}</strong><span>${b}</span><span>${loc}</span></li>`
+        ).join("");
+      }
+      document.querySelector(".next-band-label").textContent = c.nextLabel;
+      const nextLinks = document.querySelectorAll(".next-band-actions a span:first-child");
+      if (nextLinks[0]) nextLinks[0].textContent = c.nextMaterials;
+      if (nextLinks[1]) nextLinks[1].textContent = c.nextStart;
     }
 
     function renderFilters() {
+      const c = getWorkCopy();
+      const list = c.commissions;
       pillsEl.innerHTML = categories.map(cat => {
-        const count = cat === "All" ? COMMISSIONS.length : COMMISSIONS.filter(c => c.category === cat).length;
+        const count = cat === "All" ? list.length : list.filter(item => item.category === cat).length;
         return `<button type="button" class="filter-pill" data-cat="${cat}" aria-pressed="${activeFilter === cat}">
-          <span>${cat}</span><span class="filter-count">${count}</span>
+          <span>${c.categories[cat] || cat}</span><span class="filter-count">${count}</span>
         </button>`;
       }).join("");
       pillsEl.querySelectorAll(".filter-pill").forEach(btn => {
@@ -1136,6 +1176,7 @@
     }
 
     function renderStage() {
+      const copy = getWorkCopy();
       const items = getFiltered();
       if (activeView === "grid") {
         stageEl.innerHTML = `<div class="work-grid">${items.map(c => `
@@ -1159,13 +1200,13 @@
           <a href="./case-study.html?project=${c.slug}" class="editorial-row">
             <div class="editorial-row-body">
               <div>
-                <div class="editorial-kicker">${c.num} · ${c.category} · ${c.year} · ${c.area}</div>
+                <div class="editorial-kicker">${c.num} · ${copy.categories[c.category] || c.category} · ${c.year} · ${c.area}</div>
                 <h2 class="editorial-heading">${c.name}</h2>
                 <p class="editorial-dek">${c.dek}</p>
               </div>
               <div>
                 <div class="editorial-tags">${c.materials.map(m => `<span class="editorial-tag">${m}</span>`).join("")}</div>
-                <span class="editorial-cta">Read Monograph <span class="editorial-cta-circle" aria-hidden="true">↗</span></span>
+                <span class="editorial-cta">${copy.readMonograph} <span class="editorial-cta-circle" aria-hidden="true">↗</span></span>
               </div>
             </div>
             <div class="editorial-row-media">
@@ -1173,7 +1214,7 @@
             </div>
           </a>`).join("")}</div>`;
       } else {
-        const first = items[0] || COMMISSIONS[0];
+        const first = items[0] || copy.commissions[0];
         stageEl.innerHTML = `<div class="work-ledger-wrap">
           <div class="ledger-table" role="list">
             ${items.map(c => `<div class="ledger-row" role="listitem">
@@ -1187,7 +1228,7 @@
               </a>
             </div>`).join("")}
           </div>
-          <aside class="ledger-preview" aria-label="Commission preview">
+          <aside class="ledger-preview" aria-label="${copy.previewAria}">
             <img id="ledger-preview-img" class="ledger-preview-img" src="${first.src}" alt="${first.name}">
             <p id="ledger-preview-cap" class="ledger-preview-cap">${first.name} (${first.location}) — ${first.dek}</p>
           </aside>
@@ -1213,10 +1254,19 @@
       });
     });
 
+    applyStaticWork();
     renderFilters();
     renderStage();
 
-    // Shared Nav Dialog + Footer interactions
+    if (i18n) {
+      i18n.onLangChange(() => {
+        i18n.applyCommonChrome("work");
+        applyStaticWork();
+        renderFilters();
+        renderStage();
+      });
+    }
+
     (function initChrome() {
       const menuBtn = document.getElementById("nav-menu-btn");
       const backdrop = document.getElementById("nav-dialog-backdrop");
@@ -1225,11 +1275,13 @@
         backdrop.hidden = false;
         requestAnimationFrame(() => backdrop.classList.add("is-open"));
         menuBtn.setAttribute("aria-expanded", "true");
+        menuBtn.setAttribute("aria-label", i18n.getShared().nav.closeMenu);
         closeBtn.focus();
       }
       function closeMenu() {
         backdrop.classList.remove("is-open");
         menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", i18n.getShared().nav.openMenu);
         setTimeout(() => { backdrop.hidden = true; }, 190);
         menuBtn.focus();
       }
@@ -1243,20 +1295,21 @@
       form.addEventListener("submit", e => {
         e.preventDefault();
         const email = document.getElementById("footer-email").value.trim();
+        const f = i18n.getShared().footer;
         statusEl.textContent = email && email.includes("@")
-          ? `Subscribed ${email} to seasonal monograph dispatches.`
-          : "Please enter a valid email address.";
+          ? i18n.format(f.emailSubscribed, { email })
+          : f.emailInvalid;
         if (email && email.includes("@")) form.reset();
       });
       document.querySelectorAll("[data-copy-email]").forEach(btn => {
         btn.addEventListener("click", () => {
           navigator.clipboard?.writeText(btn.dataset.copyEmail).catch(() => {});
-          statusEl.textContent = `Copied ${btn.dataset.copyEmail} to clipboard.`;
+          statusEl.textContent = i18n.format(i18n.getShared().footer.emailCopied, { email: btn.dataset.copyEmail });
         });
       });
       document.querySelectorAll("[data-social]").forEach(btn => {
         btn.addEventListener("click", () => {
-          statusEl.textContent = `${btn.dataset.social}: ${btn.dataset.handle}`;
+          statusEl.textContent = i18n.format(i18n.getShared().footer.socialCopied, { platform: btn.dataset.social, handle: btn.dataset.handle });
         });
       });
     })();

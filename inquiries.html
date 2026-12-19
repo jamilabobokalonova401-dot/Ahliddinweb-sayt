@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inquiries — Atelier Alden Interior Architecture</title>
-  <meta name="description" content="Start a residential, hospitality, or architectural restoration commission with Atelier Alden in Santa Barbara, Los Angeles, and worldwide.">
+  <title>Bog‘lanish — Atelier Alden interyer me’morchiligi</title>
+  <meta name="description" content="Santa-Barbara, Los-Anjeles va butun dunyo bo‘ylab turar joy, mehmonxona yoki tarixiy restavratsiya loyihasini Atelier Alden bilan boshlang.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Cormorant:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Jost:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Cormorant:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Jost:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Roboto+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="./i18n.js"></script>
+  <script src="./i18n-data-pages.js"></script>
   <style>
     :root {
       --ink-black-1: #121212;
@@ -589,10 +591,77 @@
   </footer>
 
   <script>
-    let selectedTypology = "Private Residence";
+    const i18n = window.AtelierI18n;
+    const inqDict = window.AtelierPagesData && window.AtelierPagesData.inquiries;
+    if (i18n) i18n.init("inquiries");
+
+    function getInqCopy() {
+      const lang = i18n ? i18n.getLang() : "uz";
+      return inqDict[lang] || inqDict.uz;
+    }
+
+    let selectedTypologyVal = "Private Residence";
+
+    function applyInquiriesCopy() {
+      const c = getInqCopy();
+      document.getElementById("direct-heading").textContent = c.kicker;
+      const directBlock = document.querySelector(".direct-block");
+      if (directBlock) {
+        directBlock.innerHTML = `Marienna Alden<br>${c.principal}<br><a href="mailto:hello@atelieralden.studio" class="direct-email-link">hello@atelieralden.studio</a>`;
+      }
+      document.querySelector(".direct-sub").textContent = c.directSub;
+      document.querySelector(".brief-lead").textContent = c.briefLead;
+      const scopePills = document.getElementById("scope-pills");
+      if (scopePills) scopePills.setAttribute("aria-label", c.typologyAria);
+      document.querySelectorAll(".scope-pill").forEach((pill, idx) => {
+        if (c.typologies[idx]) pill.textContent = c.typologies[idx].label;
+      });
+      document.querySelector('label[for="inq-name"]').textContent = c.labelName;
+      document.getElementById("inq-name").setAttribute("placeholder", c.placeholderName);
+      document.querySelector('label[for="inq-email"]').textContent = c.labelEmail;
+      document.getElementById("inq-email").setAttribute("placeholder", c.placeholderEmail);
+      document.querySelector('label[for="inq-location"]').textContent = c.labelLocation;
+      document.getElementById("inq-location").setAttribute("placeholder", c.placeholderLocation);
+      document.querySelector('label[for="inq-budget"]').textContent = c.labelBudget;
+      document.querySelector('label[for="inq-notes"]').textContent = c.labelNotes;
+      document.getElementById("inq-notes").setAttribute("placeholder", c.placeholderNotes);
+      const submitSpan = document.querySelector(".brief-submit span:first-child");
+      if (submitSpan) submitSpan.textContent = c.submitBtn;
+
+      const dImg = document.querySelector(".dossier-card img");
+      if (dImg) dImg.setAttribute("alt", c.dossierAlt);
+      document.querySelector(".dossier-title").textContent = c.dossierTitle;
+      document.querySelector(".dossier-meta").textContent = c.dossierMeta;
+      document.getElementById("dossier-btn").textContent = c.dossierBtn;
+      document.querySelector(".section-kicker").textContent = c.faqHeading;
+
+      document.querySelectorAll(".faq-item").forEach((item, idx) => {
+        const f = c.faqs[idx];
+        if (!f) return;
+        const span = item.querySelector(".faq-trigger span:first-child");
+        const panel = item.querySelector(".faq-panel");
+        if (span) span.textContent = f.q;
+        if (panel) panel.textContent = f.a;
+      });
+
+      const offices = document.querySelectorAll(".studio-offices > div");
+      if (offices[0]) {
+        offices[0].innerHTML = `<strong>${c.office1Title}</strong>418 State Street, Suite 3B<br>Santa Barbara, CA 93101<br>${c.office1Line}`;
+      }
+      if (offices[1]) {
+        offices[1].innerHTML = `<strong>${c.office2Title}</strong>1912 Silver Lake Blvd<br>Los Angeles, CA 90039<br>${c.office2Line}`;
+      }
+    }
+
+    function getSelectedTypologyLabel() {
+      const c = getInqCopy();
+      const found = c.typologies.find(t => t.val === selectedTypologyVal);
+      return found ? found.label : selectedTypologyVal;
+    }
+
     document.querySelectorAll(".scope-pill").forEach(pill => {
       pill.addEventListener("click", () => {
-        selectedTypology = pill.dataset.val;
+        selectedTypologyVal = pill.dataset.val;
         document.querySelectorAll(".scope-pill").forEach(p => p.setAttribute("aria-pressed", String(p === pill)));
       });
     });
@@ -601,20 +670,26 @@
     const briefStatus = document.getElementById("brief-status");
     briefForm.addEventListener("submit", e => {
       e.preventDefault();
+      const c = getInqCopy();
       const name = document.getElementById("inq-name").value.trim();
       const email = document.getElementById("inq-email").value.trim();
       const loc = document.getElementById("inq-location").value.trim();
       const notes = document.getElementById("inq-notes").value.trim();
       if (!name || !email.includes("@") || !loc || !notes) {
-        briefStatus.textContent = "Please complete your name, valid email, project location, and brief notes.";
+        briefStatus.textContent = c.validationError;
         return;
       }
-      briefStatus.textContent = `Thank you, ${name}. Your ${selectedTypology} brief for ${loc} has been logged—Marienna Alden’s studio will reply to ${email} within 48 business hours.`;
+      briefStatus.textContent = i18n.format(c.successMsg, {
+        name,
+        typology: getSelectedTypologyLabel(),
+        location: loc,
+        email
+      });
       briefForm.reset();
     });
 
     document.getElementById("dossier-btn").addEventListener("click", () => {
-      briefStatus.textContent = "Enter your email in the brief form to receive the 2026 Studio Capabilities Dossier PDF.";
+      briefStatus.textContent = getInqCopy().dossierHint;
       document.getElementById("inq-email").focus();
     });
 
@@ -627,12 +702,32 @@
       });
     });
 
+    applyInquiriesCopy();
+    if (i18n) {
+      i18n.onLangChange(() => {
+        i18n.applyCommonChrome("inquiries");
+        applyInquiriesCopy();
+      });
+    }
+
     (function initChrome() {
       const menuBtn = document.getElementById("nav-menu-btn");
       const backdrop = document.getElementById("nav-dialog-backdrop");
       const closeBtn = document.getElementById("nav-dialog-close");
-      function openMenu() { backdrop.hidden = false; requestAnimationFrame(() => backdrop.classList.add("is-open")); menuBtn.setAttribute("aria-expanded", "true"); closeBtn.focus(); }
-      function closeMenu() { backdrop.classList.remove("is-open"); menuBtn.setAttribute("aria-expanded", "false"); setTimeout(() => { backdrop.hidden = true; }, 190); menuBtn.focus(); }
+      function openMenu() {
+        backdrop.hidden = false;
+        requestAnimationFrame(() => backdrop.classList.add("is-open"));
+        menuBtn.setAttribute("aria-expanded", "true");
+        menuBtn.setAttribute("aria-label", i18n.getShared().nav.closeMenu);
+        closeBtn.focus();
+      }
+      function closeMenu() {
+        backdrop.classList.remove("is-open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", i18n.getShared().nav.openMenu);
+        setTimeout(() => { backdrop.hidden = true; }, 190);
+        menuBtn.focus();
+      }
       menuBtn.addEventListener("click", () => backdrop.hidden ? openMenu() : closeMenu());
       closeBtn.addEventListener("click", closeMenu);
       backdrop.addEventListener("click", e => { if (e.target === backdrop) closeMenu(); });
@@ -643,15 +738,16 @@
       form.addEventListener("submit", e => {
         e.preventDefault();
         const email = document.getElementById("footer-email").value.trim();
-        statusEl.textContent = email && email.includes("@") ? `Subscribed ${email} to seasonal monograph dispatches.` : "Please enter a valid email address.";
+        const f = i18n.getShared().footer;
+        statusEl.textContent = email && email.includes("@") ? i18n.format(f.emailSubscribed, { email }) : f.emailInvalid;
         if (email && email.includes("@")) form.reset();
       });
       document.querySelectorAll("[data-copy-email]").forEach(btn => btn.addEventListener("click", () => {
         navigator.clipboard?.writeText(btn.dataset.copyEmail).catch(() => {});
-        statusEl.textContent = `Copied ${btn.dataset.copyEmail} to clipboard.`;
+        statusEl.textContent = i18n.format(i18n.getShared().footer.emailCopied, { email: btn.dataset.copyEmail });
       }));
       document.querySelectorAll("[data-social]").forEach(btn => btn.addEventListener("click", () => {
-        statusEl.textContent = `${btn.dataset.social}: ${btn.dataset.handle}`;
+        statusEl.textContent = i18n.format(i18n.getShared().footer.socialCopied, { platform: btn.dataset.social, handle: btn.dataset.handle });
       }));
     })();
   </script>

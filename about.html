@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About — Marienna Alden | Atelier Alden Interior Architecture</title>
-  <meta name="description" content="Practice notes, spatial philosophy, architectural disciplines, and studio archive of Marienna Alden, Southern California Interior Architect.">
-  <meta property="og:title" content="About — Marienna Alden | Atelier Alden">
-  <meta property="og:description" content="Interior architect & spatial designer crafting calm residential, hospitality, and gallery environments shaped by stone, timber, and light.">
+  <title>Biz haqimizda — Marienna Alden | Atelier Alden interyer me’morchiligi</title>
+  <meta name="description" content="Interyer me’mori Marienna Alden’ning amaliyoti, fazo falsafasi, me’moriy yo‘nalishlari va studiya arxivi.">
+  <meta property="og:title" content="Biz haqimizda — Marienna Alden | Atelier Alden">
+  <meta property="og:description" content="Tosh, yog‘och va yorug‘lik bilan shakllantirilgan sokin turar joy, mehmonxona va galereya makonlari yaratuvchi interyer me’mori.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Cormorant:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Jost:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Cormorant:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Jost:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Roboto+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="./i18n.js"></script>
+  <script src="./i18n-data-pages.js"></script>
   <style>
     :root {
       --ink-black-0: #000000;
@@ -1171,6 +1173,85 @@
 
   <script>
     (() => {
+      const i18n = window.AtelierI18n;
+      const aboutDict = window.AtelierPagesData && window.AtelierPagesData.about;
+      if (i18n) i18n.init("about");
+
+      function applyAboutCopy() {
+        if (!aboutDict) return;
+        const lang = i18n ? i18n.getLang() : "uz";
+        const c = aboutDict[lang] || aboutDict.uz;
+
+        const leftColEl = document.getElementById("about-left-col");
+        if (leftColEl) leftColEl.setAttribute("aria-label", c.leftAria);
+        const lead = document.querySelector(".about-lead-essay");
+        if (lead) lead.innerHTML = c.leadEssay;
+        const kicker = document.querySelector(".about-chapter-kicker");
+        if (kicker) kicker.innerHTML = c.chapterKicker;
+        const cueSpan = document.querySelector("#about-scroll-cue span:first-child");
+        if (cueSpan) cueSpan.textContent = c.readBio;
+        const display = document.querySelector(".about-display-word");
+        if (display) display.textContent = c.displayWord;
+        const folioL = document.querySelector(".about-folio-bar span:last-child");
+        if (folioL) folioL.textContent = c.folioLeft;
+
+        document.getElementById("bio-practice-heading").textContent = c.practiceHeading;
+        const pracPs = document.querySelectorAll('[aria-labelledby="bio-practice-heading"] .about-prose');
+        if (pracPs[0]) pracPs[0].innerHTML = c.practiceP1;
+        if (pracPs[1]) pracPs[1].textContent = c.practiceP2;
+
+        document.getElementById("bio-capabilities-heading").textContent = c.disciplinesHeading;
+        const discList = document.querySelector('[aria-labelledby="bio-capabilities-heading"] .about-list');
+        if (discList) {
+          discList.innerHTML = c.disciplines.map(([k, v, n]) =>
+            `<li class="about-list-row"><span class="about-list-key">${k}</span><div class="about-list-val">${v}<span class="about-list-note">${n}</span></div></li>`
+          ).join("");
+        }
+
+        document.getElementById("bio-talks-heading").textContent = c.talksHeading;
+        const talksList = document.querySelector('[aria-labelledby="bio-talks-heading"] .about-list');
+        if (talksList) {
+          talksList.innerHTML = c.talks.map(([k, v, n]) =>
+            `<li class="about-list-row"><span class="about-list-key">${k}</span><div class="about-list-val">${v}<span class="about-list-note">${n}</span></div></li>`
+          ).join("");
+        }
+
+        document.getElementById("bio-connect-heading").textContent = c.commHeading;
+        const commP = document.querySelector('[aria-labelledby="bio-connect-heading"] .about-prose');
+        if (commP) commP.textContent = c.commBody;
+        const pBtn = document.querySelector(".about-btn-primary span:first-child");
+        if (pBtn) pBtn.textContent = c.commPrimary;
+        const sBtn = document.querySelector(".about-btn-secondary span:first-child");
+        if (sBtn) sBtn.textContent = c.commSecondary;
+
+        const rightCol = document.querySelector(".about-right-col");
+        if (rightCol) rightCol.setAttribute("aria-label", c.rightAria);
+        const rightFolio = document.querySelector(".about-right-folio span:first-child");
+        if (rightFolio) rightFolio.textContent = c.rightFolio;
+        const lbClose = document.getElementById("about-lightbox-close");
+        if (lbClose) lbClose.setAttribute("aria-label", c.lightboxClose);
+
+        document.querySelectorAll(".about-caption-btn").forEach((btn, idx) => {
+          if (c.photos[idx]) btn.textContent = c.photos[idx].short;
+        });
+        document.querySelectorAll(".about-photo-card").forEach((card, idx) => {
+          const p = c.photos[idx];
+          if (!p) return;
+          card.setAttribute("data-caption", p.caption);
+          card.setAttribute("aria-label", p.short);
+          const img = card.querySelector("img");
+          if (img) img.setAttribute("alt", p.alt);
+        });
+      }
+
+      applyAboutCopy();
+      if (i18n) {
+        i18n.onLangChange(() => {
+          i18n.applyCommonChrome("about");
+          applyAboutCopy();
+        });
+      }
+
       // Smooth scroll trigger inside left column
       const leftCol = document.getElementById("about-left-col");
       const scrollCue = document.getElementById("about-scroll-cue");
@@ -1268,7 +1349,7 @@
         }
         navBackdrop.hidden = false;
         navMenuBtn.setAttribute("aria-expanded", "true");
-        navMenuBtn.setAttribute("aria-label", "Close navigation menu");
+        navMenuBtn.setAttribute("aria-label", i18n ? i18n.getShared().nav.closeMenu : "Yopish");
         requestAnimationFrame(() => {
           navBackdrop.classList.add("is-open");
           if (navCloseBtn) navCloseBtn.focus();
@@ -1279,7 +1360,7 @@
         if (!navBackdrop || !navMenuBtn || navBackdrop.hidden) return;
         navBackdrop.classList.remove("is-open");
         navMenuBtn.setAttribute("aria-expanded", "false");
-        navMenuBtn.setAttribute("aria-label", "Open navigation menu");
+        navMenuBtn.setAttribute("aria-label", i18n ? i18n.getShared().nav.openMenu : "Menyu");
         closeTimer = setTimeout(() => {
           navBackdrop.hidden = true;
           closeTimer = null;

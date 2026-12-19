@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Practice &amp; Spatial Process — Atelier Alden Interior Architecture</title>
-  <meta name="description" content="Architectural philosophy, studio disciplines, and the six-phase spatial design methodology of Atelier Alden.">
+  <title>Amaliyot va fazo jarayoni — Atelier Alden interyer me’morchiligi</title>
+  <meta name="description" content="Atelier Alden’ning me’moriy falsafasi, studiya yo‘nalishlari va olti bosqichli fazo loyihalash uslubiyati.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Cormorant:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Jost:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Cormorant:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Jost:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Roboto+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="./i18n.js"></script>
+  <script src="./i18n-data-pages.js"></script>
   <style>
     :root {
       --ink-black-1: #121212;
@@ -581,11 +583,48 @@
       }
     ];
 
+    const i18n = window.AtelierI18n;
+    const pracDict = window.AtelierPagesData && window.AtelierPagesData.practice;
+    if (i18n) i18n.init("practice");
+
+    function getPracCopy() {
+      const lang = i18n ? i18n.getLang() : "uz";
+      return pracDict[lang] || pracDict.uz;
+    }
+
     let activeTrack = "residential";
     const listEl = document.getElementById("phase-list");
 
+    function applyStaticPractice() {
+      const c = getPracCopy();
+      document.getElementById("approach-heading").textContent = c.thesis;
+      const pImg = document.querySelector(".approach-photo-card img");
+      if (pImg) pImg.setAttribute("alt", c.photoAlt);
+      const pCap = document.querySelector(".approach-photo-cap");
+      if (pCap) pCap.textContent = c.photoCap;
+      const cells = document.querySelectorAll(".cap-cell");
+      c.capabilities.forEach((cap, idx) => {
+        if (!cells[idx]) return;
+        const h = cells[idx].querySelector(".cap-title");
+        const p = cells[idx].querySelector(".cap-body");
+        if (h) h.textContent = cap.title;
+        if (p) p.textContent = cap.body;
+      });
+      document.getElementById("process-heading").textContent = c.processTitle;
+      const tg = document.querySelector(".track-toggle");
+      if (tg) tg.setAttribute("aria-label", c.trackAria);
+      const trackBtns = document.querySelectorAll(".track-btn");
+      if (trackBtns[0]) trackBtns[0].textContent = c.trackRes;
+      if (trackBtns[1]) trackBtns[1].textContent = c.trackHosp;
+      const ctaH = document.querySelector(".practice-cta h2");
+      if (ctaH) ctaH.textContent = c.ctaHeading;
+      const ctaB = document.querySelector(".practice-cta .pill-cta span:first-child");
+      if (ctaB) ctaB.textContent = c.ctaBtn;
+    }
+
     function renderPhases() {
-      listEl.innerHTML = PHASES.map(p => `
+      const c = getPracCopy();
+      listEl.innerHTML = c.phases.map(p => `
         <article class="phase-row">
           <div>
             <div class="phase-num">${p.num}</div>
@@ -596,7 +635,7 @@
             <p class="phase-desc">${p.desc}</p>
           </div>
           <div>
-            <p class="phase-deliv-label">Key Deliverables</p>
+            <p class="phase-deliv-label">${c.deliverablesLabel}</p>
             <ul class="phase-deliv-list">${p.deliv.map(d => `<li>${d}</li>`).join("")}</ul>
           </div>
           <img src="${p.src}" alt="${p.title}" class="phase-thumb" loading="lazy">
@@ -612,14 +651,35 @@
       });
     });
 
+    applyStaticPractice();
     renderPhases();
+
+    if (i18n) {
+      i18n.onLangChange(() => {
+        i18n.applyCommonChrome("practice");
+        applyStaticPractice();
+        renderPhases();
+      });
+    }
 
     (function initChrome() {
       const menuBtn = document.getElementById("nav-menu-btn");
       const backdrop = document.getElementById("nav-dialog-backdrop");
       const closeBtn = document.getElementById("nav-dialog-close");
-      function openMenu() { backdrop.hidden = false; requestAnimationFrame(() => backdrop.classList.add("is-open")); menuBtn.setAttribute("aria-expanded", "true"); closeBtn.focus(); }
-      function closeMenu() { backdrop.classList.remove("is-open"); menuBtn.setAttribute("aria-expanded", "false"); setTimeout(() => { backdrop.hidden = true; }, 190); menuBtn.focus(); }
+      function openMenu() {
+        backdrop.hidden = false;
+        requestAnimationFrame(() => backdrop.classList.add("is-open"));
+        menuBtn.setAttribute("aria-expanded", "true");
+        menuBtn.setAttribute("aria-label", i18n.getShared().nav.closeMenu);
+        closeBtn.focus();
+      }
+      function closeMenu() {
+        backdrop.classList.remove("is-open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", i18n.getShared().nav.openMenu);
+        setTimeout(() => { backdrop.hidden = true; }, 190);
+        menuBtn.focus();
+      }
       menuBtn.addEventListener("click", () => backdrop.hidden ? openMenu() : closeMenu());
       closeBtn.addEventListener("click", closeMenu);
       backdrop.addEventListener("click", e => { if (e.target === backdrop) closeMenu(); });
@@ -630,15 +690,16 @@
       form.addEventListener("submit", e => {
         e.preventDefault();
         const email = document.getElementById("footer-email").value.trim();
-        statusEl.textContent = email && email.includes("@") ? `Subscribed ${email} to seasonal monograph dispatches.` : "Please enter a valid email address.";
+        const f = i18n.getShared().footer;
+        statusEl.textContent = email && email.includes("@") ? i18n.format(f.emailSubscribed, { email }) : f.emailInvalid;
         if (email && email.includes("@")) form.reset();
       });
       document.querySelectorAll("[data-copy-email]").forEach(btn => btn.addEventListener("click", () => {
         navigator.clipboard?.writeText(btn.dataset.copyEmail).catch(() => {});
-        statusEl.textContent = `Copied ${btn.dataset.copyEmail} to clipboard.`;
+        statusEl.textContent = i18n.format(i18n.getShared().footer.emailCopied, { email: btn.dataset.copyEmail });
       }));
       document.querySelectorAll("[data-social]").forEach(btn => btn.addEventListener("click", () => {
-        statusEl.textContent = `${btn.dataset.social}: ${btn.dataset.handle}`;
+        statusEl.textContent = i18n.format(i18n.getShared().footer.socialCopied, { platform: btn.dataset.social, handle: btn.dataset.handle });
       }));
     })();
   </script>

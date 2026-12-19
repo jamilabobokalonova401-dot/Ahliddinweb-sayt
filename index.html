@@ -1,16 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Atelier Alden — Marienna Alden Interior Architecture &amp; Spatial Design</title>
-  <meta name="description" content="Interior architecture and spatial design studio led by Marienna Alden in Southern California—crafting residential, hospitality, and cultural spaces shaped by stone, timber, and daylight.">
-  <meta name="keywords" content="interior-architecture, spatial-design, bespoke-millwork, residential-interiors, hospitality-design, atelier-alden">
-  <meta property="og:title" content="Atelier Alden — Interior Architecture &amp; Spatial Design">
-  <meta property="og:description" content="Crafting calm residences, hospitality rooms, and cultural spaces shaped by raw stone, custom joinery, and daylight.">
+  <title>Atelier Alden — Marienna Alden interyer me’morchiligi va fazo dizayni</title>
+  <meta name="description" content="Marienna Alden rahbarligidagi interyer me’morchiligi va fazo dizayni studiyasi: tosh, yog‘och va tabiiy yorug‘lik bilan shakllantirilgan turar joylar, mehmonxona va madaniy makonlar.">
+  <meta name="keywords" content="interyer-memorlik, fazo-dizayni, maxsus-duradgorlik, turar-joy, mehmonxona-dizayni, atelier-alden">
+  <meta property="og:title" content="Atelier Alden — Interyer me’morchiligi va fazo dizayni">
+  <meta property="og:description" content="Tabiiy tosh, mualliflik yog‘och ishlari va kun yorug‘ligi uyg‘unligidagi sokin turar joylar hamda jamoat makonlari.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Cormorant:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Jost:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Cormorant:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Jost:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Roboto+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="./i18n.js"></script>
+  <script src="./i18n-data-pages.js"></script>
   <style>
     :root {
       --ink-black-1: #121212;
@@ -2668,51 +2670,63 @@
         document.body.classList.add("thumb-mode");
       }
 
-      // Render Section 1: Values
+      // i18n initialization (default Uzbek, switchable to Russian)
+      const i18n = window.AtelierI18n;
+      const pageDict = window.AtelierPagesData && window.AtelierPagesData.home;
+      if (i18n) i18n.init("index");
+
+      function getHomeCopy() {
+        const lang = i18n ? i18n.getLang() : "uz";
+        return (pageDict && (pageDict[lang] || pageDict.uz)) || null;
+      }
+
       const valuesGrid = document.getElementById("values-grid");
-      valuesGrid.innerHTML = DATA.values.map(v => `
-        <p class="value-item"><strong>${v.lead}</strong> ${v.body}</p>
-      `).join("");
-
-      // Render Section 2: Scattered Gallery
       const galleryItems = document.getElementById("gallery-items");
-      galleryItems.innerHTML = DATA.gallery.map(item => `
-        <div class="float-photo" style="--x:${item.left}%; --y:${item.top}px; --w:${item.w}%; aspect-ratio:${item.ratio}; --dur:${item.dur}; --delay:${item.delay};">
-          <img src="${item.src}" alt="${item.alt}" loading="lazy" referrerpolicy="no-referrer">
-        </div>
-      `).join("");
-
-      // Render Section 3: Highlights Strip
       const stripGrid = document.getElementById("strip-grid");
-      stripGrid.innerHTML = DATA.newsStrip.map(item => `
-        <article class="strip-item">
-          <div class="strip-thumb">
-            <img src="${item.src}" width="106" height="70" alt="${item.alt}" loading="lazy" referrerpolicy="no-referrer">
-          </div>
-          <h3 class="strip-title">${item.title}</h3>
-        </article>
-      `).join("");
-
-      // Render Section 4: Process Timeline
       const timelineRow = document.getElementById("timeline-row");
       const detailEl = document.getElementById("timeline-detail");
       const detailHeading = document.getElementById("timeline-detail-heading");
       const detailBody = document.getElementById("timeline-detail-body");
+      const bentoGrid = document.getElementById("bento-grid");
+      const marqueeTrack = document.getElementById("culture-marquee-track");
+      const folioList = document.getElementById("folio-list");
+      const dirWrap = document.getElementById("folio-directory-wrap");
+      const previewCard = document.getElementById("preview-card");
+      const previewBg = document.getElementById("preview-card-bg");
+      const previewTitle = document.getElementById("preview-title");
+      const previewSub = document.getElementById("preview-sub");
+      const previewMetaLeft = document.getElementById("preview-meta-left");
+      const previewMetaMid = document.getElementById("preview-meta-mid");
+      const previewMetaRight = document.getElementById("preview-meta-right");
+      const previewPill = document.querySelector(".preview-pill");
+
       let activeStep = 0;
+      let cols = [];
+      let tabs = [];
+      let rows = [];
+      let defaultIdx = DATA.portfolio.findIndex(r => r.isDefault);
+      let currentIdx = defaultIdx >= 0 ? defaultIdx : 5;
+      let targetX = 691;
+      let currentX = 691;
+      let targetY = 0;
+      let currentY = 0;
+      let isHoveringList = false;
 
-      timelineRow.innerHTML = DATA.timeline.map((step, i) => `
-        <div class="timeline-col ${i === 0 ? "is-active" : ""}" data-step="${i}">
-          <button type="button" class="timeline-btn" role="tab" aria-selected="${i === 0 ? "true" : "false"}" aria-label="${step.heading}" id="cell-tab-${i}">
-            <div class="timeline-media">
-              <img src="${step.src}" width="332" height="332" alt="${step.alt}" loading="lazy" referrerpolicy="no-referrer">
-            </div>
-            <span class="timeline-rule" aria-hidden="true"></span>
-          </button>
-        </div>
-      `).join("");
+      function getActiveTimeline() {
+        const c = getHomeCopy();
+        return DATA.timeline.map((step, i) => {
+          const t = c && c.timeline && c.timeline[i];
+          return t ? { ...step, label: t.label, heading: t.heading, body: t.body, alt: t.alt } : step;
+        });
+      }
 
-      const cols = Array.from(timelineRow.querySelectorAll(".timeline-col"));
-      const tabs = Array.from(timelineRow.querySelectorAll(".timeline-btn"));
+      function getActivePortfolio() {
+        const c = getHomeCopy();
+        return DATA.portfolio.map((item, i) => {
+          const t = c && c.portfolio && c.portfolio[i];
+          return t ? { ...item, ...t } : item;
+        });
+      }
 
       function alignDetailToActive() {
         const activeCol = cols[activeStep];
@@ -2733,7 +2747,7 @@
         });
         if (focusTab) tabs[idx].focus();
 
-        const step = DATA.timeline[idx];
+        const step = getActiveTimeline()[idx];
         detailEl.classList.add("is-switching");
         setTimeout(() => {
           detailHeading.textContent = step.heading;
@@ -2743,74 +2757,158 @@
         }, 160);
       }
 
-      detailHeading.textContent = DATA.timeline[0].heading;
-      detailBody.textContent = DATA.timeline[0].body;
-      requestAnimationFrame(alignDetailToActive);
+      function renderHome() {
+        const c = getHomeCopy();
+        const activeValues = c ? c.values : DATA.values;
+        const activeStrip = c ? DATA.newsStrip.map((item, i) => ({ ...item, title: c.newsStrip[i].title, alt: c.newsStrip[i].alt })) : DATA.newsStrip;
+        const activeTimeline = getActiveTimeline();
+        const activeBento = c ? DATA.bento.map((card, i) => ({ ...card, ...c.bento[i] })) : DATA.bento;
+        const activeCulture = c ? DATA.culture.map((item, i) => ({ ...item, alt: c.cultureAlts[i] || item.alt })) : DATA.culture;
+        const activeGallery = c ? DATA.gallery.map((item, i) => ({ ...item, alt: c.galleryAlts[i] || item.alt })) : DATA.gallery;
+        const activePortfolio = getActivePortfolio();
 
-      tabs.forEach((btn, i) => {
-        btn.addEventListener("click", () => setTimelineStep(i));
-        btn.addEventListener("keydown", (e) => {
-          if (e.key === "ArrowRight") {
-            e.preventDefault();
-            setTimelineStep((i + 1) % tabs.length, true);
-          } else if (e.key === "ArrowLeft") {
-            e.preventDefault();
-            setTimelineStep((i - 1 + tabs.length) % tabs.length, true);
-          }
-        });
-      });
+        if (c) {
+          const heroSec = document.getElementById("about");
+          if (heroSec) heroSec.setAttribute("aria-label", c.heroAria);
+          const heroH = document.querySelector(".hero-headline");
+          if (heroH) heroH.innerHTML = c.heroHeadline;
+          const valuesEyebrow = document.querySelector(".values-eyebrow");
+          if (valuesEyebrow) valuesEyebrow.textContent = c.valuesEyebrow;
+          const gallerySec = document.querySelector(".sec-gallery");
+          if (gallerySec) gallerySec.setAttribute("aria-label", c.galleryAria);
+          const galleryH = document.getElementById("firestarter-heading");
+          if (galleryH) galleryH.innerHTML = c.galleryHeadline;
+          const stripSec = document.querySelector(".sec-strip");
+          if (stripSec) stripSec.setAttribute("aria-label", c.stripAria);
+          const cellsH = document.getElementById("cells-heading");
+          if (cellsH) cellsH.innerHTML = c.cellsTitle;
+          if (timelineRow) timelineRow.setAttribute("aria-label", c.timelineAria);
+          const bentoSec = document.getElementById("bento-heading");
+          if (bentoSec) bentoSec.setAttribute("aria-label", c.bentoAria);
+          const cultureH = document.getElementById("culture-heading");
+          if (cultureH) cultureH.textContent = c.cultureHeading;
+          const cultureVp = document.querySelector(".culture-marquee-viewport");
+          if (cultureVp) cultureVp.setAttribute("aria-label", c.cultureAria);
+          const selectedH = document.getElementById("selected-heading");
+          if (selectedH) selectedH.textContent = c.selectedLabel;
+          const selectedStmt = document.querySelector(".selected-statement");
+          if (selectedStmt) selectedStmt.innerHTML = c.selectedStatement;
+          if (previewPill) previewPill.textContent = c.previewPill;
+          if (folioList) folioList.setAttribute("aria-label", c.portfolioAria);
+        }
 
-      // Render Section 5: Bento Grid
-      const bentoGrid = document.getElementById("bento-grid");
-      bentoGrid.innerHTML = DATA.bento.map(card => `
-        <article class="bento-card ${card.lead ? "bento-card-lead" : "bento-card-sub"}">
-          <div class="bento-img-wrap ratio-${card.ratio}">
-            <img src="${card.src}" width="${card.w}" height="${card.h}" alt="${card.alt}" loading="lazy" referrerpolicy="no-referrer">
+        // Render Section 1: Values
+        valuesGrid.innerHTML = activeValues.map(v => `
+          <p class="value-item"><strong>${v.lead}</strong> ${v.body}</p>
+        `).join("");
+
+        // Render Section 2: Scattered Gallery
+        galleryItems.innerHTML = activeGallery.map(item => `
+          <div class="float-photo" style="--x:${item.left}%; --y:${item.top}px; --w:${item.w}%; aspect-ratio:${item.ratio}; --dur:${item.dur}; --delay:${item.delay};">
+            <img src="${item.src}" alt="${item.alt}" loading="lazy" referrerpolicy="no-referrer">
           </div>
-          <h3 class="bento-title">${card.headline}</h3>
-        </article>
-      `).join("");
+        `).join("");
 
-      // Render Section 6: Architectural Culture Marquee (2x duplicated for seamless -50% loop)
-      const marqueeTrack = document.getElementById("culture-marquee-track");
-      const groupHtml = `
-        <div class="culture-marquee-group">
-          ${DATA.culture.map(c => `
-            <div class="culture-item" style="width:${c.w}px; height:${c.h}px;">
-              <img src="${c.src}" width="${c.w}" height="${c.h}" alt="${c.alt}" loading="eager" referrerpolicy="no-referrer">
+        // Render Section 3: Highlights Strip
+        stripGrid.innerHTML = activeStrip.map(item => `
+          <article class="strip-item">
+            <div class="strip-thumb">
+              <img src="${item.src}" width="106" height="70" alt="${item.alt}" loading="lazy" referrerpolicy="no-referrer">
             </div>
-          `).join("")}
-        </div>
-      `;
-      marqueeTrack.innerHTML = groupHtml + groupHtml.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"');
+            <h3 class="strip-title">${item.title}</h3>
+          </article>
+        `).join("");
 
-      // Render Section 7: Portfolio Directory + Interactive Preview Card
-      const folioList = document.getElementById("folio-list");
-      const dirWrap = document.getElementById("folio-directory-wrap");
-      const previewCard = document.getElementById("preview-card");
-      const previewBg = document.getElementById("preview-card-bg");
-      const previewTitle = document.getElementById("preview-title");
-      const previewSub = document.getElementById("preview-sub");
-      const previewMetaLeft = document.getElementById("preview-meta-left");
-      const previewMetaMid = document.getElementById("preview-meta-mid");
-      const previewMetaRight = document.getElementById("preview-meta-right");
+        // Render Section 4: Process Timeline
+        timelineRow.innerHTML = activeTimeline.map((step, i) => `
+          <div class="timeline-col ${i === activeStep ? "is-active" : ""}" data-step="${i}">
+            <button type="button" class="timeline-btn" role="tab" aria-selected="${i === activeStep ? "true" : "false"}" aria-label="${step.heading}" id="cell-tab-${i}">
+              <div class="timeline-media">
+                <img src="${step.src}" width="332" height="332" alt="${step.alt}" loading="lazy" referrerpolicy="no-referrer">
+              </div>
+              <span class="timeline-rule" aria-hidden="true"></span>
+            </button>
+          </div>
+        `).join("");
 
-      folioList.innerHTML = DATA.portfolio.map((row, idx) => `
-        <li class="folio-row ${row.isDefault ? "is-active" : ""}" data-index="${idx}" tabindex="0">
-          <span class="folio-name">${row.name}</span>
-          <span class="folio-mid-note">${row.note || ""}</span>
-          <span class="folio-tag">${row.tag}</span>
-        </li>
-      `).join("");
+        cols = Array.from(timelineRow.querySelectorAll(".timeline-col"));
+        tabs = Array.from(timelineRow.querySelectorAll(".timeline-btn"));
+        detailHeading.textContent = activeTimeline[activeStep].heading;
+        detailBody.textContent = activeTimeline[activeStep].body;
+        requestAnimationFrame(alignDetailToActive);
 
-      const rows = Array.from(folioList.querySelectorAll(".folio-row"));
-      const defaultIdx = DATA.portfolio.findIndex(r => r.isDefault);
-      let currentIdx = defaultIdx >= 0 ? defaultIdx : 5;
-      let targetX = 691;
-      let currentX = 691;
-      let targetY = 0;
-      let currentY = 0;
-      let isHoveringList = false;
+        tabs.forEach((btn, i) => {
+          btn.addEventListener("click", () => setTimelineStep(i));
+          btn.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowRight") {
+              e.preventDefault();
+              setTimelineStep((i + 1) % tabs.length, true);
+            } else if (e.key === "ArrowLeft") {
+              e.preventDefault();
+              setTimelineStep((i - 1 + tabs.length) % tabs.length, true);
+            }
+          });
+        });
+
+        // Render Section 5: Bento Grid
+        bentoGrid.innerHTML = activeBento.map(card => `
+          <article class="bento-card ${card.lead ? "bento-card-lead" : "bento-card-sub"}">
+            <div class="bento-img-wrap ratio-${card.ratio}">
+              <img src="${card.src}" width="${card.w}" height="${card.h}" alt="${card.alt}" loading="lazy" referrerpolicy="no-referrer">
+            </div>
+            <h3 class="bento-title">${card.headline}</h3>
+          </article>
+        `).join("");
+
+        // Render Section 6: Architectural Culture Marquee
+        const groupHtml = `
+          <div class="culture-marquee-group">
+            ${activeCulture.map(cItem => `
+              <div class="culture-item" style="width:${cItem.w}px; height:${cItem.h}px;">
+                <img src="${cItem.src}" width="${cItem.w}" height="${cItem.h}" alt="${cItem.alt}" loading="eager" referrerpolicy="no-referrer">
+              </div>
+            `).join("")}
+          </div>
+        `;
+        marqueeTrack.innerHTML = groupHtml + groupHtml.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"');
+
+        // Render Section 7: Portfolio Directory + Interactive Preview Card
+        folioList.innerHTML = activePortfolio.map((row, idx) => `
+          <li class="folio-row ${idx === currentIdx ? "is-active" : ""}" data-index="${idx}" tabindex="0">
+            <span class="folio-name">${row.name}</span>
+            <span class="folio-mid-note">${row.note || ""}</span>
+            <span class="folio-tag">${row.tag}</span>
+          </li>
+        `).join("");
+
+        rows = Array.from(folioList.querySelectorAll(".folio-row"));
+        applyPreviewContent(currentIdx);
+
+        rows.forEach((rowEl, idx) => {
+          const item = activePortfolio[idx];
+          const openCaseStudy = () => {
+            const slug = item?.slug || "casa-miramar";
+            window.location.href = `./case-study.html?project=${encodeURIComponent(slug)}`;
+          };
+
+          rowEl.addEventListener("mouseenter", () => {
+            if (window.innerWidth < 960 || prefersReduced || isCoarsePointer) return;
+            isHoveringList = true;
+            currentIdx = idx;
+            applyPreviewContent(idx);
+            const rowCenterY = rowEl.offsetTop + rowEl.offsetHeight / 2;
+            targetY = Math.max(0, Math.round(rowCenterY - previewCard.offsetHeight / 2));
+          });
+
+          rowEl.addEventListener("click", openCaseStudy);
+          rowEl.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openCaseStudy();
+            }
+          });
+        });
+      }
 
       function getDefaultPreviewPos() {
         const midRow = rows[4];
@@ -2821,7 +2919,7 @@
       }
 
       function applyPreviewContent(idx) {
-        const item = DATA.portfolio[idx];
+        const item = getActivePortfolio()[idx];
         if (!item) return;
         rows.forEach((r, i) => r.classList.toggle("is-active", i === idx));
         previewTitle.textContent = item.name.toUpperCase();
@@ -2847,30 +2945,15 @@
       const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
 
-      rows.forEach((rowEl, idx) => {
-        const item = DATA.portfolio[idx];
-        const openCaseStudy = () => {
-          const slug = item?.slug || "casa-miramar";
-          window.location.href = `./case-study.html?project=${encodeURIComponent(slug)}`;
-        };
+      renderHome();
 
-        rowEl.addEventListener("mouseenter", () => {
-          if (window.innerWidth < 960 || prefersReduced || isCoarsePointer) return;
-          isHoveringList = true;
-          currentIdx = idx;
-          applyPreviewContent(idx);
-          const rowCenterY = rowEl.offsetTop + rowEl.offsetHeight / 2;
-          targetY = Math.max(0, Math.round(rowCenterY - previewCard.offsetHeight / 2));
+      if (i18n) {
+        i18n.onLangChange(() => {
+          i18n.applyCommonChrome("index");
+          renderHome();
+          if (!isHoveringList) snapToDefault();
         });
-
-        rowEl.addEventListener("click", openCaseStudy);
-        rowEl.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            openCaseStudy();
-          }
-        });
-      });
+      }
 
       dirWrap.addEventListener("mousemove", (e) => {
         if (!isHoveringList || window.innerWidth < 960 || prefersReduced || isCoarsePointer) return;
@@ -2922,15 +3005,16 @@
         footerForm.addEventListener("submit", (e) => {
           e.preventDefault();
           const emailVal = footerEmail.value.trim();
+          const f = i18n ? i18n.getShared().footer : null;
 
           if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
-            footerStatus.textContent = "Please enter a valid email address to subscribe.";
+            footerStatus.textContent = f ? f.emailInvalid : "Iltimos, to‘g‘ri elektron pochta kiriting.";
             footerEmail.focus();
             return;
           }
 
           footerSubmit.innerHTML = '<span aria-hidden="true">✓</span>';
-          footerStatus.textContent = `Subscribed ${emailVal} — seasonal studio dispatches and project monographs are on the way.`;
+          footerStatus.textContent = f ? i18n.format(f.emailSubscribed, { email: emailVal }) : `${emailVal} obuna qilindi.`;
           footerForm.reset();
 
           setTimeout(() => {
@@ -2946,7 +3030,8 @@
             navigator.clipboard.writeText(email).catch(() => {});
           }
           if (footerStatus) {
-            footerStatus.textContent = `Copied ${email} to clipboard — we welcome new architectural inquiries.`;
+            const f = i18n ? i18n.getShared().footer : null;
+            footerStatus.textContent = f ? i18n.format(f.emailCopied, { email }) : `${email} nusxalandi.`;
           }
         });
       });
@@ -2959,7 +3044,8 @@
             navigator.clipboard.writeText(handle).catch(() => {});
           }
           if (footerStatus) {
-            footerStatus.textContent = `${platform}: ${handle} (copied to clipboard)`;
+            const f = i18n ? i18n.getShared().footer : null;
+            footerStatus.textContent = f ? i18n.format(f.socialCopied, { platform, handle }) : `${platform}: ${handle}`;
           }
         });
       });
@@ -2970,7 +3056,8 @@
             e.preventDefault();
             footerEmail.focus();
             if (footerStatus) {
-              footerStatus.textContent = "Enter your email above to receive commission availability and studio notes.";
+              const f = i18n ? i18n.getShared().footer : null;
+              footerStatus.textContent = f ? f.inquireFocus : "";
             }
           }
         });
@@ -2992,7 +3079,7 @@
         }
         navBackdrop.hidden = false;
         navMenuBtn.setAttribute("aria-expanded", "true");
-        navMenuBtn.setAttribute("aria-label", "Close navigation menu");
+        navMenuBtn.setAttribute("aria-label", i18n ? i18n.getShared().nav.closeMenu : "Yopish");
         document.body.style.overflow = "hidden";
         requestAnimationFrame(() => {
           navBackdrop.classList.add("is-open");
@@ -3004,7 +3091,7 @@
         if (!navBackdrop || !navMenuBtn || navBackdrop.hidden) return;
         navBackdrop.classList.remove("is-open");
         navMenuBtn.setAttribute("aria-expanded", "false");
-        navMenuBtn.setAttribute("aria-label", "Open navigation menu");
+        navMenuBtn.setAttribute("aria-label", i18n ? i18n.getShared().nav.openMenu : "Menyu");
         document.body.style.overflow = "";
         closeTimer = setTimeout(() => {
           navBackdrop.hidden = true;

@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Material Library — Atelier Alden Interior Architecture</title>
-  <meta name="description" content="Architectural material and finish library curated by Marienna Alden: lime plasters, honed travertine, kiln-dried timber, and patinated metals.">
+  <title>Materiallar kutubxonasi — Atelier Alden interyer me’morchiligi</title>
+  <meta name="description" content="Marienna Alden tanlagan me’moriy materiallar va pardozlar kutubxonasi: ohakli suvoq, silliqlangan travertin, quritilgan yog‘och va patina metallar.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Cormorant:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Jost:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Cormorant:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Jost:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Roboto+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="./i18n.js"></script>
+  <script src="./i18n-data-pages.js"></script>
   <style>
     :root {
       --ink-black-1: #121212;
@@ -624,14 +626,46 @@
       { cat: "Timber", title: "Shoji Tea Sanctuary", src: "https://www.gstatic.com/aistudio/starter-apps/assets/interior-architect-portfolio/arch_japan_shoji_tearoom_1794886916924.jpg", desc: "Mulberry washi paper screens set inside mortise-and-tenon cypress frames overlooking Kyoto maples." }
     ];
 
-    let selectedItem = FAMILIES[0].items[0];
+    const i18n = window.AtelierI18n;
+    const matDict = window.AtelierPagesData && window.AtelierPagesData.materials;
+    if (i18n) i18n.init("materials");
+
+    function getMatCopy() {
+      const lang = i18n ? i18n.getLang() : "uz";
+      return matDict[lang] || matDict.uz;
+    }
+
+    let selectedId = "plaster-chalk";
     let craftFilter = "All";
 
     const shelvesEl = document.getElementById("swatch-shelves");
     const panelEl = document.getElementById("specimen-panel");
+    const craftBarEl = document.getElementById("craft-filter-bar");
+    const craftGridEl = document.getElementById("craft-grid");
+    const craftCats = ["All", "Stone", "Plaster", "Timber", "Joinery"];
+
+    function getSelectedItem(copy) {
+      for (const fam of copy.families) {
+        const found = fam.items.find(i => i.id === selectedId);
+        if (found) return found;
+      }
+      return copy.families[0].items[0];
+    }
+
+    function applyStaticMat() {
+      const c = getMatCopy();
+      document.getElementById("mat-title").innerHTML = c.title;
+      document.querySelector(".mat-intro").textContent = c.intro;
+      const sh = document.querySelector(".samples-header h2");
+      if (sh) sh.textContent = c.samplesHeading;
+      if (panelEl) panelEl.setAttribute("aria-label", c.specimenAria);
+      const craftSec = document.querySelector(".craft-band");
+      if (craftSec) craftSec.setAttribute("aria-label", c.craftAria);
+    }
 
     function renderShelves() {
-      shelvesEl.innerHTML = FAMILIES.map(fam => `
+      const c = getMatCopy();
+      shelvesEl.innerHTML = c.families.map(fam => `
         <div class="swatch-family">
           <div class="swatch-family-head">
             <h3 class="swatch-family-name">${fam.name}</h3>
@@ -639,7 +673,7 @@
           </div>
           <div class="swatch-row">
             ${fam.items.map(item => `
-              <button type="button" class="swatch-tile" data-id="${item.id}" aria-pressed="${selectedItem.id === item.id}">
+              <button type="button" class="swatch-tile" data-id="${item.id}" aria-pressed="${selectedId === item.id}">
                 <span class="swatch-name">${item.name}</span>
                 <span class="swatch-chip" style="background: ${item.swatch};" aria-hidden="true"></span>
                 <span class="swatch-code">${item.code}</span>
@@ -651,10 +685,7 @@
 
       shelvesEl.querySelectorAll(".swatch-tile").forEach(btn => {
         btn.addEventListener("click", () => {
-          for (const fam of FAMILIES) {
-            const found = fam.items.find(i => i.id === btn.dataset.id);
-            if (found) { selectedItem = found; break; }
-          }
+          selectedId = btn.dataset.id;
           renderShelves();
           renderPanel();
         });
@@ -662,32 +693,30 @@
     }
 
     function renderPanel() {
-      const it = selectedItem;
+      const c = getMatCopy();
+      const it = getSelectedItem(c);
       panelEl.innerHTML = `
         <h3 class="specimen-title">${it.name}</h3>
         <div class="specimen-hero-swatch" style="background: ${it.swatch};" aria-hidden="true"></div>
         <p class="specimen-notes">${it.notes}</p>
         <div class="specimen-specs">
-          <div><span class="specimen-spec-label">Origin</span><span class="specimen-spec-val">${it.origin}</span></div>
-          <div><span class="specimen-spec-label">Surface Finish</span><span class="specimen-spec-val">${it.finish}</span></div>
-          <div><span class="specimen-spec-label">Lead Time</span><span class="specimen-spec-val">${it.lead}</span></div>
-          <div><span class="specimen-spec-label">Sample Box</span><span class="specimen-spec-val">Available on Request</span></div>
+          <div><span class="specimen-spec-label">${c.labels.origin}</span><span class="specimen-spec-val">${it.origin}</span></div>
+          <div><span class="specimen-spec-label">${c.labels.finish}</span><span class="specimen-spec-val">${it.finish}</span></div>
+          <div><span class="specimen-spec-label">${c.labels.lead}</span><span class="specimen-spec-val">${it.lead}</span></div>
+          <div><span class="specimen-spec-label">${c.labels.sampleBox}</span><span class="specimen-spec-val">${c.labels.sampleAvail}</span></div>
         </div>
-        <p class="specimen-projects-label">Specified In</p>
+        <p class="specimen-projects-label">${c.labels.specifiedIn}</p>
         ${it.projects.map(p => `<a href="./case-study.html?project=${p.slug}" class="specimen-project-link"><span>${p.name}</span><span aria-hidden="true">↗</span></a>`).join("")}
       `;
     }
 
-    const craftCats = ["All", "Stone", "Plaster", "Timber", "Joinery"];
-    const craftBarEl = document.getElementById("craft-filter-bar");
-    const craftGridEl = document.getElementById("craft-grid");
-
     function renderCraft() {
-      craftBarEl.innerHTML = craftCats.map(c => `<button type="button" class="craft-filter-btn" data-cat="${c}" aria-pressed="${craftFilter === c}">${c}</button>`).join("");
+      const copy = getMatCopy();
+      craftBarEl.innerHTML = craftCats.map(c => `<button type="button" class="craft-filter-btn" data-cat="${c}" aria-pressed="${craftFilter === c}">${copy.craftCats[c] || c}</button>`).join("");
       craftBarEl.querySelectorAll(".craft-filter-btn").forEach(btn => {
         btn.addEventListener("click", () => { craftFilter = btn.dataset.cat; renderCraft(); });
       });
-      const list = craftFilter === "All" ? CRAFT_STUDIES : CRAFT_STUDIES.filter(s => s.cat === craftFilter);
+      const list = craftFilter === "All" ? copy.craftStudies : copy.craftStudies.filter(s => s.cat === craftFilter);
       craftGridEl.innerHTML = list.map(s => `
         <article>
           <img src="${s.src}" alt="${s.title}" class="craft-card-img" loading="lazy">
@@ -697,16 +726,39 @@
       `).join("");
     }
 
+    applyStaticMat();
     renderShelves();
     renderPanel();
     renderCraft();
+
+    if (i18n) {
+      i18n.onLangChange(() => {
+        i18n.applyCommonChrome("materials");
+        applyStaticMat();
+        renderShelves();
+        renderPanel();
+        renderCraft();
+      });
+    }
 
     (function initChrome() {
       const menuBtn = document.getElementById("nav-menu-btn");
       const backdrop = document.getElementById("nav-dialog-backdrop");
       const closeBtn = document.getElementById("nav-dialog-close");
-      function openMenu() { backdrop.hidden = false; requestAnimationFrame(() => backdrop.classList.add("is-open")); menuBtn.setAttribute("aria-expanded", "true"); closeBtn.focus(); }
-      function closeMenu() { backdrop.classList.remove("is-open"); menuBtn.setAttribute("aria-expanded", "false"); setTimeout(() => { backdrop.hidden = true; }, 190); menuBtn.focus(); }
+      function openMenu() {
+        backdrop.hidden = false;
+        requestAnimationFrame(() => backdrop.classList.add("is-open"));
+        menuBtn.setAttribute("aria-expanded", "true");
+        menuBtn.setAttribute("aria-label", i18n.getShared().nav.closeMenu);
+        closeBtn.focus();
+      }
+      function closeMenu() {
+        backdrop.classList.remove("is-open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", i18n.getShared().nav.openMenu);
+        setTimeout(() => { backdrop.hidden = true; }, 190);
+        menuBtn.focus();
+      }
       menuBtn.addEventListener("click", () => backdrop.hidden ? openMenu() : closeMenu());
       closeBtn.addEventListener("click", closeMenu);
       backdrop.addEventListener("click", e => { if (e.target === backdrop) closeMenu(); });
@@ -717,15 +769,16 @@
       form.addEventListener("submit", e => {
         e.preventDefault();
         const email = document.getElementById("footer-email").value.trim();
-        statusEl.textContent = email && email.includes("@") ? `Subscribed ${email} to seasonal monograph dispatches.` : "Please enter a valid email address.";
+        const f = i18n.getShared().footer;
+        statusEl.textContent = email && email.includes("@") ? i18n.format(f.emailSubscribed, { email }) : f.emailInvalid;
         if (email && email.includes("@")) form.reset();
       });
       document.querySelectorAll("[data-copy-email]").forEach(btn => btn.addEventListener("click", () => {
         navigator.clipboard?.writeText(btn.dataset.copyEmail).catch(() => {});
-        statusEl.textContent = `Copied ${btn.dataset.copyEmail} to clipboard.`;
+        statusEl.textContent = i18n.format(i18n.getShared().footer.emailCopied, { email: btn.dataset.copyEmail });
       }));
       document.querySelectorAll("[data-social]").forEach(btn => btn.addEventListener("click", () => {
-        statusEl.textContent = `${btn.dataset.social}: ${btn.dataset.handle}`;
+        statusEl.textContent = i18n.format(i18n.getShared().footer.socialCopied, { platform: btn.dataset.social, handle: btn.dataset.handle });
       }));
     })();
   </script>

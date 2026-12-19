@@ -2,5 +2,7 @@
   "name": "Remix Interior Architect Portfolio",
   "description": "Three-page interior architecture portfolio with an editorial home page, six-phase process timeline, hover-gliding commission index, split-screen studio bio with synced photo archive, and seven dynamic case-study monographs.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
