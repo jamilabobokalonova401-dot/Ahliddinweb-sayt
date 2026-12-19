@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Marienna Alden | Atelier Alden Interior Architecture</title>
+  <meta name="description" content="Practice notes, spatial philosophy, architectural disciplines, and studio archive of Marienna Alden, Southern California Interior Architect.">
+  <meta property="og:title" content="About — Marienna Alden | Atelier Alden">
+  <meta property="og:description" content="Interior architect & spatial designer crafting calm residential, hospitality, and gallery environments shaped by stone, timber, and light.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Cormorant:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Jost:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink-black-0: #000000;
+      --ink-surface: #141414;
+      --ink-control: #1C1C1C;
+      --ink-control-hover: #2A2A2A;
+      --hair-dark: #2E2E2E;
+      --hair-subtle: #222222;
+      --paper-white: #F5F5F3;
+      --white: #FFFFFF;
+      --muted-ink: #9A9A9A;
+      --body-ink: #CFCFCC;
+      --accent-blue: #A6BBEC;
+
+      --font-sans: 'Inter', 'Nimbus Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      --font-archivo: 'Archivo', 'Nimbus Sans Narrow', 'Liberation Sans Narrow', 'Roboto Condensed', sans-serif;
+      --font-italic-serif: 'Instrument Serif', 'Nimbus Roman', Georgia, serif;
+      --font-editorial-serif: 'Newsreader', 'Liberation Serif', Georgia, serif;
+      --page-gutter: 20px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--ink-black-0);
+      color: var(--paper-white);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--ink-black-0);
+      color: var(--paper-white);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #8FA6DE;
+      outline-offset: 3px;
+    }
+
+    /* ============================================================
+       TOP NAVIGATION BAR & DIALOG MENU (Matches Home Page)
+       ============================================================ */
+    .site-header {
+      background-color: #000000;
+      position: relative;
+      z-index: 40;
+      padding: 16px var(--page-gutter);
+      flex-shrink: 0;
+    }
+
+    .site-header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+    }
+
+    .site-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .nav-menu-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: #1C1C1C;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-menu-btn:hover {
+      background-color: #2A2A2A;
+    }
+
+    .nav-menu-btn:active {
+      transform: scale(0.96);
+    }
+
+    .nav-menu-bars {
+      width: 18px;
+      height: 10px;
+      position: relative;
+      display: block;
+    }
+
+    .nav-menu-bars span {
+      position: absolute;
+      left: 0;
+      width: 18px;
+      height: 2.5px;
+      background-color: #FFFFFF;
+      border-radius: 1px;
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-menu-bars span:first-child { top: 0; }
+    .nav-menu-bars span:last-child { bottom: 0; }
+
+    .nav-menu-btn[aria-expanded="true"] .nav-menu-bars span:first-child {
+      transform: translateY(3.75px) rotate(45deg);
+    }
+
+    .nav-menu-btn[aria-expanded="true"] .nav-menu-bars span:last-child {
+      transform: translateY(-3.75px) rotate(-45deg);
+    }
+
+    .nav-about-btn {
+      height: 48px;
+      padding: 0 32px;
+      border-radius: 999px;
+      background-color: #1C1C1C;
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-about-btn:hover {
+      background-color: #2A2A2A;
+    }
+
+    .nav-about-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Navigation Dialog Modal */
+    .nav-dialog-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.74);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 80px 20px 20px;
+      opacity: 0;
+      transition: opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-dialog-backdrop[hidden] {
+      display: none;
+    }
+
+    .nav-dialog-backdrop.is-open {
+      opacity: 1;
+    }
+
+    .nav-dialog {
+      width: 100%;
+      max-width: 440px;
+      max-height: calc(100dvh - 104px);
+      overflow-y: auto;
+      background: #141414;
+      border: 1px solid #2A2A2A;
+      border-radius: 20px;
+      padding: 24px;
+      color: var(--paper-white);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      transform: translateY(-10px) scale(0.98);
+      opacity: 0;
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-dialog-backdrop.is-open .nav-dialog {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .nav-dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 16px;
+    }
+
+    .nav-dialog-title {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #9A9A9A;
+    }
+
+    .nav-dialog-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #222222;
+      color: #FFFFFF;
+      font-size: 18px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 160ms ease;
+    }
+
+    .nav-dialog-close:hover {
+      background: #333333;
+    }
+
+    .nav-dialog-list {
+      list-style: none;
+      margin: 12px 0 0 0;
+      padding: 0;
+    }
+
+    .nav-dialog-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 4px;
+      color: var(--paper-white);
+      text-decoration: none;
+      transition: color 160ms ease, transform 160ms ease;
+    }
+
+    .nav-dialog-link:hover {
+      color: #A6BBEC;
+      transform: translateX(4px);
+    }
+
+    .nav-dialog-link-main {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .nav-dialog-num {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: #7A7A7A;
+    }
+
+    .nav-dialog-label {
+      font-family: var(--font-editorial-serif);
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    .nav-dialog-arrow {
+      font-size: 16px;
+      color: #7A7A7A;
+      transition: color 160ms ease;
+    }
+
+    .nav-dialog-link:hover .nav-dialog-arrow {
+      color: #A6BBEC;
+    }
+
+    .nav-dialog-foot {
+      margin-top: 18px;
+      padding-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-dialog-note {
+      margin: 0;
+      font-size: 13px;
+      color: #8E8E8E;
+    }
+
+    .nav-dialog-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #111111;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 160ms ease;
+    }
+
+    .nav-dialog-cta:hover {
+      background: #E5E5E5;
+    }
+
+    /* ============================================================
+       ABOUT SPREAD LAYOUT (Scrollable Left Column + Stationary Right Grid)
+       ============================================================ */
+    .about-page-shell {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--ink-black-0);
+    }
+
+    .about-spread-wrap {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      padding: 8px var(--page-gutter) 28px;
+    }
+
+    .about-spread {
+      max-width: 1400px;
+      margin: 0 auto;
+      height: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+      gap: 44px;
+      align-items: stretch;
+    }
+
+    /* Left Scrollable Column */
+    .about-left-col {
+      min-height: 0;
+      height: 100%;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-right: 18px;
+      scrollbar-width: thin;
+      scrollbar-color: #3A3A3A transparent;
+    }
+
+    .about-left-col::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .about-left-col::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .about-left-col::-webkit-scrollbar-thumb {
+      background: #2E2E2E;
+      border-radius: 999px;
+    }
+
+    .about-left-col::-webkit-scrollbar-thumb:hover {
+      background: #555555;
+    }
+
+    .about-intro-block {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-bottom: 12px;
+    }
+
+    .about-lead-essay {
+      margin: 0;
+      max-width: 540px;
+      font-family: var(--font-editorial-serif);
+      font-weight: 300;
+      font-size: clamp(19px, 1.55vw, 23px);
+      line-height: 1.44;
+      letter-spacing: -0.005em;
+      color: var(--paper-white);
+    }
+
+    .about-lead-essay .italic-emphasis {
+      font-family: var(--font-italic-serif);
+      font-style: italic;
+      font-size: 1.08em;
+      color: var(--white);
+    }
+
+    .about-meta-band {
+      margin-top: 32px;
+    }
+
+    .about-chapter-bar {
+      border-top: 1px solid var(--hair-dark);
+      padding-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: start;
+      gap: 12px;
+    }
+
+    .about-chapter-num {
+      font-family: var(--font-archivo);
+      font-variation-settings: "wdth" 68, "wght" 700;
+      font-stretch: 68%;
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 1;
+      color: var(--white);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .about-chapter-kicker {
+      margin: 0;
+      text-align: center;
+      font-family: var(--font-editorial-serif);
+      font-size: 10.5px;
+      line-height: 1.35;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted-ink);
+    }
+
+    .about-scroll-cue {
+      justify-self: end;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted-ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 180ms ease;
+    }
+
+    .about-scroll-cue:hover {
+      color: var(--white);
+    }
+
+    .about-display-word {
+      margin: 18px 0 0 -4px;
+      font-family: var(--font-archivo);
+      font-variation-settings: "wdth" 62, "wght" 700;
+      font-stretch: 62%;
+      font-weight: 700;
+      font-size: clamp(92px, 14.5vw, 224px);
+      line-height: 0.84;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: var(--white);
+      user-select: none;
+    }
+
+    .about-folio-bar {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px solid var(--hair-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted-ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Scrollable Editorial Chapters */
+    .about-chapters {
+      padding-top: 56px;
+      padding-bottom: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 52px;
+    }
+
+    .about-section {
+      border-top: 1px solid var(--hair-dark);
+      padding-top: 22px;
+    }
+
+    .about-section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .about-section-kicker {
+      margin: 0;
+      font-family: var(--font-archivo);
+      font-variation-settings: "wdth" 88, "wght" 600;
+      font-stretch: 88%;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .about-prose {
+      margin: 0 0 16px 0;
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--body-ink);
+      max-width: 62ch;
+    }
+
+    .about-prose:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-prose strong {
+      font-weight: 500;
+      color: var(--white);
+    }
+
+    .about-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .about-list-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 16px;
+      padding: 14px 0;
+      border-top: 1px solid var(--hair-subtle);
+      align-items: baseline;
+    }
+
+    .about-list-row:last-child {
+      border-bottom: 1px solid var(--hair-subtle);
+    }
+
+    .about-list-key {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted-ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .about-list-val {
+      font-family: var(--font-editorial-serif);
+      font-size: 20px;
+      font-weight: 300;
+      line-height: 1.3;
+      color: var(--paper-white);
+    }
+
+    .about-list-note {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 300;
+      line-height: 1.5;
+      color: var(--muted-ink);
+    }
+
+    .about-cta-row {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .about-btn-primary {
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 999px;
+      background: var(--white);
+      color: #111111;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 180ms ease;
+    }
+
+    .about-btn-primary:hover {
+      background: #E2E2E0;
+    }
+
+    .about-btn-secondary {
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid #3A3A3A;
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+
+    .about-btn-secondary:hover {
+      border-color: var(--white);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Right Stationary Grid Column */
+    .about-right-col {
+      min-height: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .about-caption-index {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 16px;
+      row-gap: 4px;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .about-caption-btn {
+      text-align: left;
+      font-family: var(--font-editorial-serif);
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--muted-ink);
+      transition: color 160ms ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    .about-caption-btn:hover,
+    .about-caption-btn.is-highlighted {
+      color: var(--white);
+    }
+
+    /* 3x3 high-resolution portrait grid */
+    .about-photo-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .about-photo-card {
+      position: relative;
+      overflow: hidden;
+      background: #141414;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      display: block;
+      transition: opacity 200ms ease;
+    }
+
+    .about-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1), filter 240ms ease;
+    }
+
+    .about-photo-card:hover img,
+    .about-photo-card.is-highlighted img {
+      transform: scale(1.03);
+    }
+
+    .about-photo-grid.has-highlight .about-photo-card:not(.is-highlighted) {
+      opacity: 0.55;
+    }
+
+    .about-right-folio {
+      padding-top: 8px;
+      border-top: 1px solid var(--hair-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted-ink);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* Photo Lightbox Modal */
+    .about-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .about-lightbox[hidden] {
+      display: none;
+    }
+
+    .about-lightbox-inner {
+      max-width: 820px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .about-lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .about-lightbox-caption {
+      margin: 0;
+      font-family: var(--font-editorial-serif);
+      font-size: 20px;
+      color: var(--white);
+    }
+
+    .about-lightbox-close {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #1C1C1C;
+      color: #FFFFFF;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .about-lightbox-close:hover {
+      background: #2A2A2A;
+    }
+
+    .about-lightbox-frame {
+      width: 100%;
+      max-height: 75dvh;
+      overflow: hidden;
+      background: #111111;
+    }
+
+    .about-lightbox-frame img {
+      width: 100%;
+      max-height: 75dvh;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+
+    /* Desktop viewport lock so ONLY left column scrolls while right grid stays stationary */
+    @media (min-width: 960px) {
+      html, body {
+        height: 100%;
+        overflow: hidden;
+      }
+      .about-page-shell {
+        height: 100%;
+      }
+    }
+
+    @media (max-width: 959px) {
+      .about-spread {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+      .about-left-col {
+        height: auto;
+        overflow: visible;
+        padding-right: 0;
+      }
+      .about-intro-block {
+        min-height: auto;
+      }
+      .about-scroll-cue {
+        display: none;
+      }
+      .about-right-col {
+        height: auto;
+      }
+      .about-photo-grid {
+        grid-template-rows: none;
+        min-height: 0;
+      }
+      .about-photo-card {
+        aspect-ratio: 1 / 1;
+        height: auto;
+      }
+    }
+
+    @media (max-width: 767px) {
+      :root {
+        --page-gutter: 16px;
+      }
+      .about-chapter-bar {
+        grid-template-columns: auto 1fr;
+      }
+      .about-chapter-kicker {
+        text-align: right;
+      }
+      .about-list-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .about-caption-index {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .about-photo-grid {
+        gap: 6px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .about-photo-card img,
+      .nav-dialog-backdrop,
+      .nav-dialog {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="about-page-shell">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <nav class="site-nav-actions" aria-label="Primary navigation">
+          <button
+            type="button"
+            class="nav-menu-btn"
+            id="nav-menu-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="nav-menu-dialog"
+          >
+            <span class="nav-menu-bars" aria-hidden="true">
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+          <a href="./index.html" class="nav-about-btn" id="nav-home-btn">Home</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="nav-dialog-backdrop" id="nav-dialog-backdrop" hidden>
+      <div class="nav-dialog" id="nav-menu-dialog" role="dialog" aria-modal="true" aria-label="Navigation">
+        <div class="nav-dialog-head">
+          <button type="button" class="nav-dialog-close" id="nav-dialog-close" aria-label="Close navigation menu">✕</button>
+        </div>
+        <nav aria-label="Portfolio sections">
+          <ul class="nav-dialog-list">
+          <li class="nav-dialog-item">
+            <a href="./index.html" class="nav-dialog-link">
+              <span class="nav-dialog-link-main">
+                <span class="nav-dialog-num">01.</span>
+                <span class="nav-dialog-label">Home</span>
+              </span>
+            </a>
+          </li>
+          <li class="nav-dialog-item">
+            <a href="./work.html" class="nav-dialog-link">
+              <span class="nav-dialog-link-main">
+                <span class="nav-dialog-num">02.</span>
+                <span class="nav-dialog-label">Work &amp; Commissions</span>
+              </span>
+            </a>
+          </li>
+          <li class="nav-dialog-item">
+            <a href="./materials.html" class="nav-dialog-link">
+              <span class="nav-dialog-link-main">
+                <span class="nav-dialog-num">03.</span>
+                <span class="nav-dialog-label">Material Library</span>
+              </span>
+            </a>
+          </li>
+          <li class="nav-dialog-item">
+            <a href="./practice.html" class="nav-dialog-link">
+              <span class="nav-dialog-link-main">
+                <span class="nav-dialog-num">04.</span>
+                <span class="nav-dialog-label">Practice &amp; Process</span>
+              </span>
+            </a>
+          </li>
+          <li class="nav-dialog-item">
+            <a href="./about.html" class="nav-dialog-link" aria-current="page">
+              <span class="nav-dialog-link-main">
+                <span class="nav-dialog-num">05.</span>
+                <span class="nav-dialog-label">About</span>
+              </span>
+            </a>
+          </li>
+          <li class="nav-dialog-item">
+            <a href="./inquiries.html" class="nav-dialog-link">
+              <span class="nav-dialog-link-main">
+                <span class="nav-dialog-num">06.</span>
+                <span class="nav-dialog-label">Inquiries</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+        </nav>
+        <div class="nav-dialog-foot">
+          <a href="./inquiries.html" class="nav-dialog-cta">
+            <span>Book Consultation</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <main class="about-spread-wrap">
+      <div class="about-spread">
+        <!-- LEFT SCROLLABLE EDITORIAL COLUMN -->
+        <div class="about-left-col" id="about-left-col" tabindex="0" aria-label="About Marienna Alden and Atelier Alden">
+          <div class="about-intro-block">
+            <p class="about-lead-essay">
+              Southern California taught me to read space through daylight, thermal mass, and restraint—pairing raw limestone, smoked oak, and lime plaster into <span class="italic-emphasis">rooms that quiet the eye</span>. Over the past twelve years I’ve led residential, hospitality, and gallery commissions from structural shell to bespoke furniture.
+            </p>
+
+            <div class="about-meta-band">
+              <div class="about-chapter-bar">
+                <span class="about-chapter-num">01</span>
+                <p class="about-chapter-kicker">Santa Barbara &amp; LA<br>Interior Architecture</p>
+                <button type="button" class="about-scroll-cue" id="about-scroll-cue">
+                  <span>Read Bio</span>
+                  <span aria-hidden="true">↓</span>
+                </button>
+              </div>
+              <h1 class="about-display-word">ABOUT</h1>
+              <div class="about-folio-bar">
+                <span>01</span>
+                <span>Atelier Alden Monograph</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-chapters" id="about-chapters">
+            <section class="about-section" aria-labelledby="bio-practice-heading">
+              <div class="about-section-head">
+                <h2 id="bio-practice-heading" class="about-section-kicker">Practice &amp; Perspective</h2>
+              </div>
+              <p class="about-prose">
+                I began my training in architectural drafting and sculptural cabinetmaking in Los Angeles before founding Atelier Alden in 2018. Working directly with timber, clay, and quarry stone early on shaped a conviction that still anchors every project: <strong>proportion should feel inevitable, circulation should read intuitively, and materials should improve with age.</strong>
+              </p>
+              <p class="about-prose">
+                Whether carving a four-ton travertine island for a Silver Lake hillside house, tuning acoustics inside a charred-cedar listening bar in Kyoto, or opening vaulted limestone rooms to California olive courtyards, I stay on site alongside masons and millworkers until the final piece is placed.
+              </p>
+            </section>
+
+            <section class="about-section" aria-labelledby="bio-capabilities-heading">
+              <div class="about-section-head">
+                <h2 id="bio-capabilities-heading" class="about-section-kicker">Core Disciplines</h2>
+              </div>
+              <ul class="about-list">
+                <li class="about-list-row">
+                  <span class="about-list-key">01 · Architecture</span>
+                  <div class="about-list-val">
+                    Interior Architecture &amp; Spatial Planning
+                    <span class="about-list-note">Re-zoning floor plans, sightline studies, structural threshold detailing, and full construction drawings.</span>
+                  </div>
+                </li>
+                <li class="about-list-row">
+                  <span class="about-list-key">02 · Materiality</span>
+                  <div class="about-list-val">
+                    Stone, Plaster &amp; Finish Schedules
+                    <span class="about-list-note">Quarry stone selection, hand-troweled tadelakt and lime-wash formulas, unlacquered hardware, and textiles.</span>
+                  </div>
+                </li>
+                <li class="about-list-row">
+                  <span class="about-list-key">03 · Millwork</span>
+                  <div class="about-list-val">
+                    Bespoke Joinery &amp; Furniture Design
+                    <span class="about-list-note">Custom kitchens, sculptural plinths, dining tables, and integrated cabinetry fabricated with master woodworkers.</span>
+                  </div>
+                </li>
+                <li class="about-list-row">
+                  <span class="about-list-key">04 · Curation</span>
+                  <div class="about-list-val">
+                    Architectural Lighting &amp; Art Styling
+                    <span class="about-list-note">Scene-by-scene illumination planning, vintage furniture sourcing, ceramic curation, and final installation.</span>
+                  </div>
+                </li>
+              </ul>
+            </section>
+
+            <section class="about-section" aria-labelledby="bio-talks-heading">
+              <div class="about-section-head">
+                <h2 id="bio-talks-heading" class="about-section-kicker">Lectures &amp; Essays</h2>
+              </div>
+              <ul class="about-list">
+                <li class="about-list-row">
+                  <span class="about-list-key">2025 · Lecture</span>
+                  <div class="about-list-val">
+                    Daylight as Structural Material in Coastal Limestone Homes
+                    <span class="about-list-note">Keynote address examining sun angles, deep window reveals, and glare-free spatial calm.</span>
+                  </div>
+                </li>
+                <li class="about-list-row">
+                  <span class="about-list-key">2024 · Monograph</span>
+                  <div class="about-list-val">
+                    Acoustic Warmth in Intimate Hospitality Rooms
+                    <span class="about-list-note">Field essay on charred timber baffling, reed glass, and low-glare evening illumination.</span>
+                  </div>
+                </li>
+                <li class="about-list-row">
+                  <span class="about-list-key">2023 · Symposium</span>
+                  <div class="about-list-val">
+                    Slow Renovations: Working Hand-in-Hand with Stonemasons
+                    <span class="about-list-note">Conversation on quarry blocks, shadow-gap tolerances, and building for fifty-year patina.</span>
+                  </div>
+                </li>
+              </ul>
+            </section>
+
+            <section class="about-section" aria-labelledby="bio-connect-heading">
+              <div class="about-section-head">
+                <h2 id="bio-connect-heading" class="about-section-kicker">Commissions</h2>
+              </div>
+              <p class="about-prose">
+                Taking on four to six full-scope residential, boutique hospitality, and cultural commissions per year across California, Japan, and Europe.
+              </p>
+              <div class="about-cta-row">
+                <a href="./index.html#selected-heading" class="about-btn-primary">
+                  <span>View Selected Commissions</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                <a href="./index.html#contact" class="about-btn-secondary">
+                  <span>Inquire</span>
+                </a>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- RIGHT STATIONARY PHOTO GRID (9 high-resolution photographs of the architect & studio life) -->
+        <aside class="about-right-col" aria-label="Portrait and studio archive grid">
+          <ol class="about-caption-index" id="about-caption-index">
+            <li><button type="button" class="about-caption-btn" data-cell="0">1. Elevation &amp; plan sketching</button></li>
+            <li><button type="button" class="about-caption-btn" data-cell="1">2. Architecture stage lecture</button></li>
+            <li><button type="button" class="about-caption-btn" data-cell="2">3. Studio dog on jute rug</button></li>
+            <li><button type="button" class="about-caption-btn" data-cell="3">4. Coastal rail site transit</button></li>
+            <li><button type="button" class="about-caption-btn" data-cell="4">5. Montecito olive garden</button></li>
+            <li><button type="button" class="about-caption-btn" data-cell="5">6. Gallery opening evening</button></li>
+            <li><button type="button" class="about-caption-btn" data-cell="6">7. Stone &amp; plaster sample table</button></li>
+            <li><button type="button" class="about-caption-btn" data-cell="7">8. Pacific bluff morning walk</button></li>
+            <li><button type="button" class="about-caption-btn" data-cell="8">9. Evening salon dinner</button></li>
+          </ol>
+
+          <div class="about-photo-grid" id="about-photo-grid">
+            <button type="button" class="about-photo-card" data-cell="0" data-caption="Elevation &amp; plan sketching — refining threshold sightlines in pencil and ink" aria-label="View photo 1: Elevation and plan sketching">
+              <img src="https://www.gstatic.com/aistudio/starter-apps/assets/interior-architect-portfolio/about_studio_sketching_1794885037831.jpg" alt="Marienna Alden sketching architectural floor plans and elevations in a sunlit concrete studio" loading="eager" referrerpolicy="no-referrer">
+            </button>
+            <button type="button" class="about-photo-card" data-cell="1" data-caption="Architectural symposium — lecturing on daylight, proportion, and quiet residential form" aria-label="View photo 2: Architecture stage lecture">
+              <img src="https://www.gstatic.com/aistudio/starter-apps/assets/interior-architect-portfolio/about_design_conference_stage_1794885235872.jpg" alt="Marienna Alden speaking on stage at an architecture and interior design symposium" loading="eager" referrerpolicy="no-referrer">
+            </button>
+            <button type="button" class="about-photo-card" data-cell="2" data-caption="Studio companion — afternoon sunbeams across the woven jute rug beside architectural monographs" aria-label="View photo 3: Studio dog on jute rug">
+              <img src="https://www.gstatic.com/aistudio/starter-apps/assets/interior-architect-portfolio/about_dog_studio_sunbeam_1794885237354.jpg" alt="Scruffy tan rescue dog resting in warm afternoon sunbeams beside an open architecture monograph" loading="eager" referrerpolicy="no-referrer">
+            </button>
+            <button type="button" class="about-photo-card" data-cell="3" data-caption="Coastal rail transit — quiet elevation notes on the train between Montecito and Los Angeles" aria-label="View photo 4: Coastal rail site transit">
+              <img src="https://www.gstatic.com/aistudio/starter-apps/assets/interior-architect-portfolio/about_train_window_travel_1794885235993.jpg" alt="Side profile of Marienna Alden looking out a coastal train window with a leather bag and linen sketchbook" loading="eager" referrerpolicy="no-referrer">
+            </button>
+            <button type="button" class="about-photo-card" data-cell="4" data-caption="Montecito olive garden — late afternoon light on limewashed courtyard walls" aria-label="View photo 5: Montecito olive garden">
+              <img src="https://www.gstatic.com/aistudio/starter-apps/assets/interior-architect-portfolio/about_california_garden_1794885040129.jpg" alt="Golden hour editorial portrait of Marienna Alden in a Southern California olive garden" loading="eager" referrerpolicy="no-referrer">
+            </button>
+            <button type="button" class="about-photo-card" data-cell="5" data-caption="Gallery opening evening — discussing bespoke stoneware plinths with collectors in Echo Park" aria-label="View photo 6: Gallery opening evening">
+              <img src="https://www.gstatic.com/aistudio/starter-apps/assets/interior-architect-portfolio/about_gallery_opening_event_1794885239302.jpg" alt="Candid side-angle photo of Marienna Alden conversing with guests at an evening gallery exhibition opening" loading="eager" referrerpolicy="no-referrer">
+            </button>
+            <button type="button" class="about-photo-card" data-cell="6" data-caption="Stone &amp; plaster table — pairing honed travertine slabs with custom lime-wash proofs" aria-label="View photo 7: Stone and plaster sample table">
+              <img src="https://www.gstatic.com/aistudio/starter-apps/assets/interior-architect-portfolio/about_material_samples_1794885045781.jpg" alt="Marienna Alden inspecting travertine stone samples, plaster boards, and finish schedules" loading="eager" referrerpolicy="no-referrer">
+            </button>
+            <button type="button" class="about-photo-card" data-cell="7" data-caption="Pacific bluff walk — morning salt mist above the coastal cliffs before site visits" aria-label="View photo 8: Pacific bluff morning walk">
+              <img src="https://www.gstatic.com/aistudio/starter-apps/assets/interior-architect-portfolio/about_coastal_dog_walk_1794885237051.jpg" alt="Side-profile candid photo walking a golden dog along Pacific ocean cliffs at sunrise" loading="eager" referrerpolicy="no-referrer">
+            </button>
+            <button type="button" class="about-photo-card" data-cell="8" data-caption="Evening salon dinner — post-installation toast with lighting collaborators in Los Angeles" aria-label="View photo 9: Evening salon dinner">
+              <img src="https://www.gstatic.com/aistudio/starter-apps/assets/interior-architect-portfolio/about_evening_cafe_1794885047378.jpg" alt="Candid evening portrait of Marienna Alden laughing at a marble bistro table" loading="eager" referrerpolicy="no-referrer">
+            </button>
+          </div>
+
+          <div class="about-right-folio">
+            <span>Atelier Alden Archive</span>
+            <span>02</span>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- Lightbox Modal for Right-Grid Photos -->
+  <div class="about-lightbox" id="about-lightbox" role="dialog" aria-modal="true" aria-labelledby="about-lightbox-caption" hidden>
+    <div class="about-lightbox-inner">
+      <div class="about-lightbox-top">
+        <p class="about-lightbox-caption" id="about-lightbox-caption"></p>
+        <button type="button" class="about-lightbox-close" id="about-lightbox-close" aria-label="Close photo view">✕</button>
+      </div>
+      <div class="about-lightbox-frame">
+        <img id="about-lightbox-img" alt="">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // Smooth scroll trigger inside left column
+      const leftCol = document.getElementById("about-left-col");
+      const scrollCue = document.getElementById("about-scroll-cue");
+      const chaptersEl = document.getElementById("about-chapters");
+
+      if (leftCol && scrollCue && chaptersEl) {
+        scrollCue.addEventListener("click", () => {
+          leftCol.scrollTo({
+            top: chaptersEl.offsetTop - 16,
+            behavior: "smooth"
+          });
+        });
+      }
+
+      // Hover sync between numbered caption index and 6-photo grid
+      const photoGrid = document.getElementById("about-photo-grid");
+      const photoCards = Array.from(document.querySelectorAll(".about-photo-card"));
+      const captionBtns = Array.from(document.querySelectorAll(".about-caption-btn"));
+
+      function setHighlight(idx) {
+        if (!photoGrid) return;
+        const active = idx !== null && idx !== undefined;
+        photoGrid.classList.toggle("has-highlight", active);
+        photoCards.forEach((c, i) => c.classList.toggle("is-highlighted", i === idx));
+        captionBtns.forEach((b, i) => b.classList.toggle("is-highlighted", i === idx));
+      }
+
+      captionBtns.forEach((btn) => {
+        const idx = Number(btn.getAttribute("data-cell"));
+        btn.addEventListener("mouseenter", () => setHighlight(idx));
+        btn.addEventListener("mouseleave", () => setHighlight(null));
+        btn.addEventListener("click", () => {
+          const card = photoCards[idx];
+          if (card) card.click();
+        });
+      });
+
+      photoCards.forEach((card) => {
+        const idx = Number(card.getAttribute("data-cell"));
+        card.addEventListener("mouseenter", () => setHighlight(idx));
+        card.addEventListener("mouseleave", () => setHighlight(null));
+      });
+
+      // Photo Lightbox
+      const lightbox = document.getElementById("about-lightbox");
+      const lightboxImg = document.getElementById("about-lightbox-img");
+      const lightboxCaption = document.getElementById("about-lightbox-caption");
+      const lightboxClose = document.getElementById("about-lightbox-close");
+      let lastTrigger = null;
+
+      function openLightbox(card) {
+        if (!lightbox || !lightboxImg || !lightboxCaption) return;
+        const img = card.querySelector("img");
+        if (!img) return;
+        lastTrigger = card;
+        lightboxImg.src = img.getAttribute("src") || "";
+        lightboxImg.alt = img.getAttribute("alt") || "";
+        lightboxCaption.textContent = card.getAttribute("data-caption") || "";
+        lightbox.hidden = false;
+        if (lightboxClose) lightboxClose.focus();
+      }
+
+      function closeLightbox() {
+        if (!lightbox || lightbox.hidden) return;
+        lightbox.hidden = true;
+        if (lastTrigger) lastTrigger.focus();
+      }
+
+      photoCards.forEach((card) => {
+        card.addEventListener("click", () => openLightbox(card));
+      });
+
+      if (lightboxClose) {
+        lightboxClose.addEventListener("click", closeLightbox);
+      }
+
+      if (lightbox) {
+        lightbox.addEventListener("click", (e) => {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+
+      // Top navigation menu dialog interaction
+      const navMenuBtn = document.getElementById("nav-menu-btn");
+      const navBackdrop = document.getElementById("nav-dialog-backdrop");
+      const navDialog = document.getElementById("nav-menu-dialog");
+      const navCloseBtn = document.getElementById("nav-dialog-close");
+      let closeTimer = null;
+
+      function openNavDialog() {
+        if (!navBackdrop || !navMenuBtn) return;
+        if (closeTimer) {
+          clearTimeout(closeTimer);
+          closeTimer = null;
+        }
+        navBackdrop.hidden = false;
+        navMenuBtn.setAttribute("aria-expanded", "true");
+        navMenuBtn.setAttribute("aria-label", "Close navigation menu");
+        requestAnimationFrame(() => {
+          navBackdrop.classList.add("is-open");
+          if (navCloseBtn) navCloseBtn.focus();
+        });
+      }
+
+      function closeNavDialog(restoreFocus = true) {
+        if (!navBackdrop || !navMenuBtn || navBackdrop.hidden) return;
+        navBackdrop.classList.remove("is-open");
+        navMenuBtn.setAttribute("aria-expanded", "false");
+        navMenuBtn.setAttribute("aria-label", "Open navigation menu");
+        closeTimer = setTimeout(() => {
+          navBackdrop.hidden = true;
+          closeTimer = null;
+          if (restoreFocus) navMenuBtn.focus();
+        }, 200);
+      }
+
+      if (navMenuBtn && navBackdrop && navDialog) {
+        navMenuBtn.addEventListener("click", () => {
+          const isOpen = navMenuBtn.getAttribute("aria-expanded") === "true";
+          if (isOpen) {
+            closeNavDialog(true);
+          } else {
+            openNavDialog();
+          }
+        });
+
+        if (navCloseBtn) {
+          navCloseBtn.addEventListener("click", () => closeNavDialog(true));
+        }
+
+        navBackdrop.addEventListener("click", (e) => {
+          if (e.target === navBackdrop) closeNavDialog(true);
+        });
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (lightbox && !lightbox.hidden) {
+            closeLightbox();
+          } else if (navBackdrop && !navBackdrop.hidden) {
+            closeNavDialog(true);
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
